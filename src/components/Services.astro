@@ -1,4 +1,5 @@
 ---
+import "@fortawesome/fontawesome-free/css/all.min.css";
 import { Image } from "astro:assets";
 import sonografiaImage from "../../public/img/Sonografia.webp";
 ---
@@ -51,29 +52,31 @@ import sonografiaImage from "../../public/img/Sonografia.webp";
             title: "35 años de experiencia en medicina reproductiva",
             description:
               "Con más de tres décadas de experiencia, he ayudado a innumerables parejas a cumplir su sueño de ser padres. Enfocandome en la empatía, la ciencia y la dedicación.",
-            icon: "🏥",
+            icon: "fa-solid fa-hospital",
           },
           {
             title: "Médico certificado en Argentina y España",
             description:
               "Con licencias y certificaciones en ambos países, garantizo un servicio de calidad y confianza, respaldado por estándares internacionales.",
-            icon: "🎓",
+            icon: "fa-solid fa-certificate",
           },
           {
             title: "Consulta a través del centro de fertilidad",
             description:
               "Ofrezco consultas a través de Irema, equipado con la última tecnología y un equipo multidisciplinario de expertos para brindarte el mejor cuidado posible.",
-            icon: "🏫",
+            icon: "fa-solid fa-university",
           },
           {
             title: "Tecnología de vanguardia en tratamientos",
             description:
               "Uso innovaciones tecnológicas en medicina para brindar tratamientos efectivos y seguros, con equipos de diagnóstico avanzados y técnicas precisas para asegurar los mejores resultados.",
-            icon: "🔬",
+            icon: "fa-solid fa-microscope",
           },
         ].map((card) => (
           <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100">
-            <div class="text-4xl mb-4">{card.icon}</div>
+            <div class="text-blue-600 mb-4">
+              <i class={`${card.icon} text-5xl`} />
+            </div>
             <h3 class="text-xl md:text-2xl font-semibold text-blue-800 mb-4 leading-tight">
               {card.title}
             </h3>
