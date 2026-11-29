@@ -1,7 +1,18 @@
 ---
-import "@fortawesome/fontawesome-free/css/all.min.css";
 import { Image } from "astro:assets";
 import sonografiaImage from "../../public/img/Sonografia.webp";
+
+// Iconos SVG en línea (antes Font Awesome completo para solo 4 iconos)
+const icons: Record<string, string> = {
+  hospital:
+    '<path d="M12 6v4M14 8h-4M14 18h4V8a2 2 0 0 0-2-2h-1M10 6H9a2 2 0 0 0-2 2v10h4"/><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/><path d="M4 22h16M10 22v-4h4v4"/>',
+  certificate:
+    '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+  university:
+    '<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7"/><path d="M12 2 20 7H4z"/>',
+  microscope:
+    '<path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>',
+};
 ---
 
 <section
@@ -52,30 +63,40 @@ import sonografiaImage from "../../public/img/Sonografia.webp";
             title: "35 años de experiencia en medicina reproductiva",
             description:
               "Con más de tres décadas de experiencia, he ayudado a innumerables parejas a cumplir su sueño de ser padres. Enfocandome en la empatía, la ciencia y la dedicación.",
-            icon: "fa-solid fa-hospital",
+            icon: "hospital",
           },
           {
             title: "Médico certificado en Argentina y España",
             description:
               "Con licencias y certificaciones en ambos países, garantizo un servicio de calidad y confianza, respaldado por estándares internacionales.",
-            icon: "fa-solid fa-certificate",
+            icon: "certificate",
           },
           {
             title: "Consulta a través del centro de fertilidad",
             description:
               "Ofrezco consultas a través de Irema, equipado con la última tecnología y un equipo multidisciplinario de expertos para brindarte el mejor cuidado posible.",
-            icon: "fa-solid fa-university",
+            icon: "university",
           },
           {
             title: "Tecnología de vanguardia en tratamientos",
             description:
               "Uso innovaciones tecnológicas en medicina para brindar tratamientos efectivos y seguros, con equipos de diagnóstico avanzados y técnicas precisas para asegurar los mejores resultados.",
-            icon: "fa-solid fa-microscope",
+            icon: "microscope",
           },
         ].map((card) => (
           <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100">
             <div class="text-blue-600 mb-4">
-              <i class={`${card.icon} text-5xl`} />
+              <svg
+                class="w-12 h-12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={icons[card.icon]}
+              />
             </div>
             <h3 class="text-xl md:text-2xl font-semibold text-blue-800 mb-4 leading-tight">
               {card.title}

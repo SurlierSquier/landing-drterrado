@@ -9,13 +9,16 @@ const menuItems = [
 ---
 
 <header class="fixed z-50 md:top-0 md:left-0 md:right-0 md:px-4 md:py-4">
-  <nav class="md:max-w-6xl mx-auto">
+  <nav class="md:max-w-6xl mx-auto" aria-label="Principal">
     <!-- Versión móvil (círculo flotante) -->
     <div class="md:hidden fixed top-4 right-4 sm:top-6 sm:right-6 z-50">
       <div class="relative">
         <button
           class="w-12 h-12 sm:w-14 sm:h-14 bg-blue-700/80 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center shadow-lg hover:bg-blue-700/90 transition-all duration-300 ring-2 sm:ring-4 ring-blue-700/20"
-          aria-label="Menú"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
           id="menu-button-mobile"
         >
           <svg
@@ -24,6 +27,7 @@ const menuItems = [
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -133,47 +137,42 @@ const menuItems = [
   const header = document.querySelector("header");
   const menuButton = document.getElementById("menu-button-mobile");
   const mobileMenu = document.getElementById("mobile-menu");
-  let menuOpen = false;
-  // Manejo del scroll
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
-      header?.classList.add("scrolled");
-    } else {
-      header?.classList.remove("scrolled");
-    }
-  });
-  // Toggle del menú móvil
+
+  const setMenu = (open: boolean) => {
+    mobileMenu?.classList.toggle("show", open);
+    menuButton?.setAttribute("aria-expanded", String(open));
+    menuButton?.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  };
+
+  // Estilo de la cabecera al hacer scroll
+  window.addEventListener(
+    "scroll",
+    () => header?.classList.toggle("scrolled", window.scrollY > 50),
+    { passive: true }
+  );
+
+  // Abrir y cerrar el menú móvil
   menuButton?.addEventListener("click", () => {
-    menuOpen = !menuOpen;
-    if (menuOpen) {
-      mobileMenu?.classList.add("show");
-    } else {
-      mobileMenu?.classList.remove("show");
-    }
+    setMenu(menuButton.getAttribute("aria-expanded") !== "true");
   });
-  // Cerrar menú al hacer click fuera
+
+  // Cerrar al pulsar un enlace, al hacer clic fuera o con Escape.
+  // El desplazamiento suave lo hace el CSS (scroll-behavior: smooth).
+  mobileMenu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenu(false));
+  });
+
   document.addEventListener("click", (e) => {
-    if (
-      !menuButton?.contains(e.target as Node) &&
-      !mobileMenu?.contains(e.target as Node)
-    ) {
-      menuOpen = false;
-      mobileMenu?.classList.remove("show");
+    const target = e.target as Node;
+    if (!menuButton?.contains(target) && !mobileMenu?.contains(target)) {
+      setMenu(false);
     }
   });
-  // Navegación suave
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e: Event) {
-      e.preventDefault();
-      const href = (e.currentTarget as HTMLAnchorElement).getAttribute("href");
-      if (href) {
-        const target = document.querySelector(href);
-        menuOpen = false;
-        mobileMenu?.classList.remove("show");
-        target?.scrollIntoView({
-          behavior: "smooth",
-        });
-      }
-    });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menuButton?.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      menuButton.focus();
+    }
   });
 </script>

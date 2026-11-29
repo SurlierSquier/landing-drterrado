@@ -1,11 +1,11 @@
 ---
+import "../styles/global.css";
+
 interface Props {
-  title: "Dr. Guillermo Terrado";
+  title: string;
 }
 
 const { title } = Astro.props;
-import "../styles/global.css";
-import "aos/dist/aos.css";
 
 // Mejores constantes para SEO
 const siteName = "Dr. Guillermo Terrado";
@@ -70,19 +70,6 @@ const socialImageURL = new URL(
       content="Dr. Guillermo Terrado - Especialista en Medicina Reproductiva"
     />
 
-    <!-- Open Graph / LinkedIn -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={siteName} />
-    <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={`${title}`} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={socialImageURL} />
-    <meta
-      property="og:image:alt"
-      content="Dr. Guillermo Terrado - Especialista en Medicina Reproductiva"
-    />
-    <meta property="og:locale" content="es_ES" />
-
     <!-- Favicon y Apple Touch Icons -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" href="/Favicon-96x96.png" sizes="96x96" />
@@ -98,42 +85,64 @@ const socialImageURL = new URL(
     <!-- Título -->
     <title>{`${title}`}</title>
 
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <!-- Aparición suave al hacer scroll (sustituye a AOS). Sin JS, todo se ve. -->
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body class="bg-transparent w-full">
     <slot />
-    <script is:inline src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script is:inline>
-      AOS.init({
-        duration: 1000,
-        once: true,
-      });
+    <script>
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      const items = document.querySelectorAll<HTMLElement>("[data-aos]");
 
-      if (history.scrollRestoration) {
-        history.scrollRestoration = "manual";
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as HTMLElement;
+              const delay = Number(el.dataset.aosDelay ?? 0);
+              el.style.transitionDelay = `${delay}ms`;
+              el.classList.add("is-visible");
+              observer.unobserve(el);
+            });
+          },
+          { rootMargin: "0px 0px -10% 0px" }
+        );
+        items.forEach((el) => observer.observe(el));
       }
-
-      window.onload = function () {
-        this.document.documentElement.style.scrollBehavior = "auto";
-        window.scrollTo(0, 0);
-        this.document.documentElement.style.scrollBehavior = "smooth";
-      };
     </script>
   </body>
 </html>
 
 <style is:global>
-  html {
-    scroll-behavior: smooth;
+  html.js [data-aos] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
   }
 
-  .scroll-smooth {
-    scroll-behavior: smooth;
+  html.js [data-aos].is-visible {
+    opacity: 1;
+    transform: none;
   }
 
-  /* Depuración de CSS
-  /* * {
-    box-sizing: border-box;
-    outline: 1px solid red;
-  } */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    html.js [data-aos] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
 </style>
