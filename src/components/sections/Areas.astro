@@ -1,0 +1,82 @@
+---
+import { areas } from '@data/contenido';
+---
+
+<section id="areas" class="section" aria-labelledby="areas-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div class="section-head__title">
+        <p class="eyebrow">Áreas de atención</p>
+        <h2 id="areas-title" class="h2">Del primer estudio al tratamiento</h2>
+      </div>
+    </div>
+    <ol class="areas" data-reveal>
+      {
+        areas.map((a) => (
+          <li class="area">
+            <span class="area__num">{a.numero}</span>
+            <h3 class="area__title">{a.titulo}</h3>
+            <p class="area__text">{a.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .areas {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .area {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 12px 40px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .area__num {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--accent-text);
+  }
+
+  .area__title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.6vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .area__text {
+    font-size: 16px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 719px) {
+    .area {
+      grid-template-columns: 28px minmax(0, 1fr);
+      align-items: start;
+      gap: 4px 12px;
+      padding: 18px 0;
+    }
+
+    .area__num {
+      padding-top: 6px;
+      font-size: 12px;
+    }
+
+    .area__title {
+      font-size: 23px;
+    }
+
+    .area__text {
+      grid-column: 2;
+      font-size: 14px;
+    }
+  }
+</style>

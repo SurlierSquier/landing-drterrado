@@ -1,178 +1,231 @@
 ---
-const menuItems = [
-  { href: "#hero", label: "Inicio" },
-  { href: "#sobre-mi", label: "Sobre Mí" },
-  { href: "#services", label: "Servicios" },
-  { href: "#testimonials", label: "Testimonios" },
-  { href: "#contact", label: "Contacto" },
+import Logo from './Logo.astro';
+
+const enlaces = [
+  { href: '/#momento', texto: 'Tu momento' },
+  { href: '/#areas', texto: 'Áreas' },
+  { href: '/#sobre-mi', texto: 'Sobre mí' },
+  { href: '/#preguntas', texto: 'Preguntas' },
 ];
 ---
 
-<header class="fixed z-50 md:top-0 md:left-0 md:right-0 md:px-4 md:py-4">
-  <nav class="md:max-w-6xl mx-auto" aria-label="Principal">
-    <!-- Versión móvil (círculo flotante) -->
-    <div class="md:hidden fixed top-4 right-4 sm:top-6 sm:right-6 z-50">
-      <div class="relative">
-        <button
-          class="w-12 h-12 sm:w-14 sm:h-14 bg-blue-700/80 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center shadow-lg hover:bg-blue-700/90 transition-all duration-300 ring-2 sm:ring-4 ring-blue-700/20"
-          type="button"
-          aria-label="Abrir menú"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          id="menu-button-mobile"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-6 w-6 sm:h-7 sm:w-7 text-white"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M4 6h16M4 12h16m-7 6h7"></path>
-          </svg>
-        </button>
+<header class="header" data-header>
+  <div class="container header__bar">
+    <a href="/" class="header__home" aria-label="Dr. Guillermo Terrado, ir al inicio">
+      <Logo />
+    </a>
 
-        <div
-          id="mobile-menu"
-          class="hidden absolute top-full right-0 mt-2 sm:mt-3 w-[calc(100vw-32px)] max-w-[240px] rounded-xl bg-blue-700/90 backdrop-blur-md shadow-2xl border border-white/30"
-        >
-          {
-            menuItems.map((item) => (
-              <a
-                href={item.href}
-                class="block px-4 sm:px-5 py-2.5 sm:py-3 text-white hover:bg-white/10 transition-colors duration-300 first:rounded-t-xl last:rounded-b-xl font-medium text-sm sm:text-base"
-              >
-                {item.label}
-              </a>
-            ))
-          }
-        </div>
-      </div>
-    </div>
+    <nav class="header__nav" aria-label="Principal">
+      {enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
+      <a href="/#contacto" class="header__cta">Solicitar consulta</a>
+    </nav>
 
-    <!-- Versión desktop -->
-    <div class="hidden md:block">
-      <div class="container mx-auto px-4">
-        <div class="flex items-center justify-center h-14">
-          <div
-            class="flex items-center justify-center gap-2 bg-blue-700/70 backdrop-blur-md px-8 py-3 rounded-full shadow-lg border border-white/10"
-          >
-            {
-              menuItems.map((item) => (
-                <a
-                  href={item.href}
-                  class="relative text-white hover:text-white/90 px-4 py-2 text-sm font-medium transition-all duration-300 rounded-full hover:bg-white/10 group"
-                >
-                  {item.label}
-                  <span class="absolute bottom-1 left-1/2 w-0 h-0.5 bg-white transform -translate-x-1/2 group-hover:w-1/2 transition-all duration-300" />
-                </a>
-              ))
-            }
-          </div>
-        </div>
-      </div>
+    <button
+      type="button"
+      class="header__toggle"
+      aria-expanded="false"
+      aria-controls="menu-movil"
+      aria-label="Abrir menú"
+      data-menu-toggle
+    >
+      <svg class="icon-open" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"></path></svg>
+      <svg class="icon-close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+    </button>
+  </div>
+
+  <nav id="menu-movil" class="mobile-menu" aria-label="Principal" hidden data-menu>
+    <div class="container mobile-menu__inner">
+      {
+        enlaces.map((e) => (
+          <a href={e.href} class="mobile-menu__link">
+            {e.texto}
+            <span aria-hidden="true">→</span>
+          </a>
+        ))
+      }
+      <a href="/#contacto" class="mobile-menu__cta">Solicitar consulta →</a>
     </div>
   </nav>
 </header>
 
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  if (header && toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      menu.hidden = !open;
+      header.classList.toggle('is-open', open);
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (toggle.getAttribute('aria-expanded') === 'true' && !header.contains(e.target as Node)) setOpen(false);
+    });
+
+    // Si se pasa a ordenador con el menú abierto, se cierra.
+    window.matchMedia('(min-width: 720px)').addEventListener('change', (m) => m.matches && setOpen(false));
+
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>
+
 <style>
-  header {
-    transition: all 0.3s ease;
-    animation: slideDown 0.8s ease-out;
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #f3f6fae6;
+    backdrop-filter: saturate(1.2) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s var(--ease);
   }
 
-  @keyframes slideDown {
-    from {
-      transform: translateY(-100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateY(0);
-      opacity: 1;
-    }
+  .header.is-scrolled,
+  .header.is-open {
+    border-bottom-color: var(--line);
   }
 
-  header.scrolled .md\:block div > div > div {
-    background-color: rgba(29, 78, 216, 0.7);
-    backdrop-filter: blur(12px);
-    transform: translateY(0.5rem);
+  .header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 76px;
   }
 
-  #mobile-menu.show {
+  .header__home {
+    text-decoration: none;
+    border-radius: 12px;
+  }
+
+  .header__nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .header__nav a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 12px 0;
+  }
+
+  .header__nav a:not(.header__cta):hover {
+    color: var(--accent-text);
+  }
+
+  .header__nav .header__cta {
+    padding: 12px 20px;
+    border-radius: var(--radius-button);
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .header__nav .header__cta:hover {
+    background: #1b2650;
+    color: #fff;
+  }
+
+  .header__toggle {
+    display: none;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-button);
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .header__toggle .icon-close,
+  .header.is-open .header__toggle .icon-open {
+    display: none;
+  }
+
+  .header.is-open .header__toggle .icon-close {
     display: block;
-    animation: fadeIn 0.3s ease;
   }
 
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(-10px);
+  .mobile-menu {
+    border-top: 1px solid var(--line);
+  }
+
+  .mobile-menu__inner {
+    display: flex;
+    flex-direction: column;
+    padding-top: 8px;
+    padding-bottom: 24px;
+  }
+
+  .mobile-menu__link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 58px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .mobile-menu__link span {
+    color: var(--accent-text);
+  }
+
+  .mobile-menu__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    margin-top: 20px;
+    border-radius: var(--radius-button);
+    background: var(--core);
+    color: var(--on-core);
+    font-weight: 600;
+    font-size: 17px;
+    text-decoration: none;
+  }
+
+  @media (max-width: 719px) {
+    .header__bar {
+      min-height: 64px;
     }
-    to {
-      opacity: 1;
-      transform: translateY(0);
+
+    .header__nav {
+      display: none;
+    }
+
+    .header__toggle {
+      display: inline-flex;
     }
   }
 
-  /* Ajustes para dispositivos en modo landscape */
-  @media (max-height: 480px) and (orientation: landscape) {
-    .md\:hidden.fixed {
-      top: 2px;
-      right: 2px;
-    }
-
-    #mobile-menu {
-      max-height: 80vh;
-      overflow-y: auto;
+  @media (min-width: 720px) {
+    .mobile-menu {
+      display: none;
     }
   }
 </style>
-
-<script>
-  const header = document.querySelector("header");
-  const menuButton = document.getElementById("menu-button-mobile");
-  const mobileMenu = document.getElementById("mobile-menu");
-
-  const setMenu = (open: boolean) => {
-    mobileMenu?.classList.toggle("show", open);
-    menuButton?.setAttribute("aria-expanded", String(open));
-    menuButton?.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-  };
-
-  // Estilo de la cabecera al hacer scroll
-  window.addEventListener(
-    "scroll",
-    () => header?.classList.toggle("scrolled", window.scrollY > 50),
-    { passive: true }
-  );
-
-  // Abrir y cerrar el menú móvil
-  menuButton?.addEventListener("click", () => {
-    setMenu(menuButton.getAttribute("aria-expanded") !== "true");
-  });
-
-  // Cerrar al pulsar un enlace, al hacer clic fuera o con Escape.
-  // El desplazamiento suave lo hace el CSS (scroll-behavior: smooth).
-  mobileMenu?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setMenu(false));
-  });
-
-  document.addEventListener("click", (e) => {
-    const target = e.target as Node;
-    if (!menuButton?.contains(target) && !mobileMenu?.contains(target)) {
-      setMenu(false);
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menuButton?.getAttribute("aria-expanded") === "true") {
-      setMenu(false);
-      menuButton.focus();
-    }
-  });
-</script>

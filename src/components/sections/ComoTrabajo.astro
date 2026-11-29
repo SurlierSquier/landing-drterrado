@@ -1,0 +1,143 @@
+---
+import { principios } from '@data/contenido';
+---
+
+<section class="como section" aria-labelledby="como-title">
+  <div class="container como__inner">
+    <div class="como__head" data-reveal>
+      <p class="eyebrow">Cómo trabajo</p>
+      <h2 id="como-title" class="h2">Medicina con criterio. Trato humano.</h2>
+    </div>
+    <ul class="como__list" data-reveal>
+      {
+        principios.map((p) => (
+          <li class="principio">
+            <span class:list={['principio__icon', `principio__icon--${p.icono}`]} aria-hidden="true">
+              <span />
+            </span>
+            <span class="principio__text">
+              <span class="h3 principio__title">{p.titulo}</span>
+              <span class="muted">{p.texto}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .como {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+  }
+
+  .como__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 64px;
+    align-items: flex-start;
+  }
+
+  .como__head {
+    flex: 1 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .como .h2 {
+    font-size: clamp(34px, 3.8vw, 54px);
+  }
+
+  .como__list {
+    flex: 2 1 560px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 28px;
+  }
+
+  .principio {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .principio__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .principio__title {
+    font-size: 24px;
+  }
+
+  .principio__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    border: 1.5px solid var(--accent);
+  }
+
+  .principio__icon--nucleo span {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--core-dot);
+  }
+
+  .principio__icon--anillo span {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1.5px solid var(--accent);
+  }
+
+  .principio__icon--noche {
+    border: 0;
+    background: var(--ink);
+  }
+
+  .principio__icon--noche span {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--night-accent);
+  }
+
+  @media (max-width: 719px) {
+    .como__inner {
+      gap: 24px;
+    }
+
+    .como__list {
+      gap: 22px;
+    }
+
+    .principio {
+      flex-direction: row;
+      gap: 14px;
+    }
+
+    .principio__icon {
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+    }
+
+    .principio__title {
+      font-size: 21px;
+    }
+
+    .principio__text {
+      gap: 4px;
+      font-size: 14px;
+    }
+  }
+</style>

@@ -1,0 +1,241 @@
+---
+import { Picture } from 'astro:assets';
+import retrato from '@assets/retrato-dr-terrado.png';
+import { perfil } from '@data/perfil';
+---
+
+<section id="sobre-mi" class="sobre" aria-labelledby="sobre-title">
+  <div class="container">
+    <div class="sobre__card" data-reveal>
+      <div class="sobre__media">
+        <div class="sobre__ring sobre__ring--fill" aria-hidden="true"></div>
+        <div class="sobre__ring sobre__ring--dashed og-spin" aria-hidden="true"></div>
+        <Picture
+          src={retrato}
+          alt=""
+          widths={[300, 420, 640]}
+          sizes="(max-width: 719px) 270px, 400px"
+          formats={['avif', 'webp']}
+          class="sobre__portrait"
+        />
+      </div>
+      <div class="sobre__content">
+        <p class="eyebrow sobre__eyebrow">Sobre mí</p>
+        <h2 id="sobre-title" class="h2">Tres décadas entre la consulta, la investigación y la docencia</h2>
+        <p class="sobre__bio">
+          Especialista en Obstetricia y Ginecología y en Medicina Reproductiva, con formación en cirugía laparoscópica,
+          ecografía y Medical Science Liaison. He ejercido en {perfil.paises} y he publicado más de 300 trabajos
+          científicos.
+        </p>
+        <blockquote class="sobre__quote">
+          <p>“Considero fundamental una atención <span>personalizada y empática</span> hacia cada paciente.”</p>
+        </blockquote>
+        <ul class="sobre__chips" aria-label="Sociedades y formación">
+          {[...perfil.sociedades, ...perfil.formacion.slice(2)].map((c) => <li>{c}</li>)}
+        </ul>
+        <a href={perfil.reproducia} class="sobre__link" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" stroke="#5ce1e6" stroke-width="3"></circle><circle cx="32" cy="32" r="8" fill="#ff7a59"></circle></svg>
+          <span>
+            <strong>También divulgo sobre IA en medicina</strong>
+            <small>reproducIA ↗</small>
+          </span>
+          <span class="sr-only"> (abre en otra pestaña)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sobre__card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--night);
+    color: var(--night-text);
+    border-radius: var(--radius-hero);
+  }
+
+  .sobre__media {
+    position: relative;
+    flex: 1 1 380px;
+    min-height: 480px;
+    align-self: stretch;
+  }
+
+  .sobre__ring {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    border-radius: 999px;
+    translate: -50% -50%;
+  }
+
+  .sobre__ring--fill {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle at 50% 40%, var(--night-strong), var(--night-surface) 65%);
+    border: 1px solid var(--night-line);
+  }
+
+  .sobre__ring--dashed {
+    width: 500px;
+    height: 500px;
+    border: 1px dashed #5ce1e655;
+  }
+
+  .sobre__portrait {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: min(86%, 400px);
+    height: auto;
+    translate: -50% 0;
+  }
+
+  .sobre__content {
+    flex: 1 1 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: clamp(40px, 5vw, 72px);
+  }
+
+  .sobre__eyebrow {
+    color: var(--night-label);
+  }
+
+  .sobre .h2 {
+    font-size: clamp(32px, 3.8vw, 54px);
+    color: #fff;
+  }
+
+  .sobre__bio {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--night-muted);
+  }
+
+  .sobre__quote {
+    font-family: var(--font-display);
+    font-size: 26px;
+    line-height: 1.22;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  .sobre__quote span {
+    color: var(--night-core);
+  }
+
+  .sobre__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sobre__chips li {
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--night-line);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--night-chip);
+  }
+
+  .sobre__link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 12px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--night-line);
+    background: var(--night-surface);
+    text-decoration: none;
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .sobre__link:hover {
+    border-color: var(--night-accent);
+  }
+
+  .sobre__link > span:first-of-type {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+
+  .sobre__link strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .sobre__link small {
+    font-size: 13px;
+    color: var(--night-accent);
+  }
+
+  @media (max-width: 719px) {
+    .sobre .container {
+      padding-inline: 16px;
+    }
+
+    .sobre__card {
+      border-radius: var(--radius-panel);
+    }
+
+    .sobre__media {
+      flex-basis: 100%;
+      min-height: 320px;
+    }
+
+    .sobre__ring {
+      top: 50%;
+    }
+
+    .sobre__ring--fill {
+      width: 280px;
+      height: 280px;
+    }
+
+    .sobre__ring--dashed {
+      width: 340px;
+      height: 340px;
+    }
+
+    .sobre__portrait {
+      width: 270px;
+    }
+
+    .sobre__content {
+      gap: 16px;
+      padding: 28px 22px 30px;
+    }
+
+    .sobre .h2 {
+      font-size: 30px;
+    }
+
+    .sobre__bio {
+      font-size: 15px;
+    }
+
+    .sobre__quote {
+      font-size: 21px;
+    }
+
+    .sobre__chips li {
+      font-size: 11px;
+      padding: 7px 11px;
+    }
+
+    .sobre__link {
+      align-self: stretch;
+    }
+  }
+</style>

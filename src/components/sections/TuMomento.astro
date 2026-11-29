@@ -1,0 +1,238 @@
+---
+import { momentos } from '@data/contenido';
+---
+
+<section id="momento" class="section" aria-labelledby="momento-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div class="section-head__title">
+        <p class="eyebrow">Tu momento</p>
+        <h2 id="momento-title" class="h2">¿Dónde estás ahora mismo?</h2>
+      </div>
+      <p class="section-head__aside">
+        Cada historia empieza en un sitio distinto. Elige el tuyo y te cuento cómo suele ser el primer paso.
+      </p>
+    </div>
+  </div>
+
+  <div class="momentos" data-reveal>
+    <ul class="momentos__track" aria-label="Situaciones">
+      {
+        momentos.map((m) => (
+          <li>
+            <a href="#contacto" class:list={['momento', `momento--${m.tono}`]}>
+              <span class="momento__ring" aria-hidden="true" />
+              {m.tono === 'tinta' && <span class="momento__core" aria-hidden="true" />}
+              <span class="momento__num">{m.numero}</span>
+              <span class="momento__body">
+                <span class="momento__title">{m.titulo}</span>
+                <span class="momento__text">{m.texto}</span>
+                <span class="momento__link">Ver cómo empezamos →</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .momentos {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .momentos__track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .momento {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    height: 100%;
+    min-height: 340px;
+    padding: 36px;
+    border-radius: var(--radius-panel);
+    text-decoration: none;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .momento:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -28px #0d163466;
+  }
+
+  .momento--tinta {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .momento--blanco {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .momento--melocoton {
+    background: var(--core);
+    color: var(--on-core);
+  }
+
+  .momento__ring {
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 999px;
+  }
+
+  .momento--tinta .momento__ring {
+    border: 1px solid #5ce1e655;
+  }
+
+  .momento--blanco .momento__ring {
+    background: var(--halo);
+  }
+
+  .momento--melocoton .momento__ring {
+    border: 1.5px solid #0d163433;
+  }
+
+  .momento__core {
+    position: absolute;
+    right: 30px;
+    top: 30px;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--core-dot);
+  }
+
+  .momento__num {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .momento--tinta .momento__num,
+  .momento--tinta .momento__link {
+    color: var(--night-accent);
+  }
+
+  .momento--blanco .momento__num,
+  .momento--blanco .momento__link {
+    color: var(--accent-text);
+  }
+
+  .momento__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .momento__title {
+    font-family: var(--font-display);
+    font-size: 34px;
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+
+  .momento__text {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .momento--tinta .momento__text {
+    color: var(--night-chip);
+  }
+
+  .momento--blanco .momento__text {
+    color: var(--text-muted);
+  }
+
+  .momento--melocoton .momento__text {
+    color: var(--on-core-muted);
+  }
+
+  .momento__link {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 1023px) and (min-width: 720px) {
+    .momento__title {
+      font-size: 28px;
+    }
+
+    .momento {
+      padding: 28px;
+    }
+  }
+
+  /* Móvil: carrusel deslizable */
+  @media (max-width: 719px) {
+    .momentos {
+      padding-inline: 0;
+    }
+
+    .momentos__track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 0 20px 6px;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 20px;
+      scrollbar-width: none;
+    }
+
+    .momentos__track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .momentos__track li {
+      flex: 0 0 290px;
+      scroll-snap-align: start;
+    }
+
+    .momento {
+      min-height: 280px;
+      padding: 26px;
+      border-radius: 24px;
+    }
+
+    .momento__ring {
+      width: 170px;
+      height: 170px;
+      right: -50px;
+      top: -50px;
+    }
+
+    .momento__core {
+      width: 34px;
+      height: 34px;
+      right: 22px;
+      top: 22px;
+    }
+
+    .momento__title {
+      font-size: 28px;
+    }
+
+    .momento__text,
+    .momento__link {
+      font-size: 14px;
+    }
+  }
+</style>
