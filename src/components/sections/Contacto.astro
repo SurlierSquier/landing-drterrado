@@ -4,12 +4,12 @@ import { centro } from '@data/centro';
 import { perfil } from '@data/perfil';
 ---
 
-<section id="contacto" class="contacto section" aria-labelledby="contacto-title">
+<section id="contacto" class="contacto section section--last" aria-labelledby="contacto-title">
   <div class="container">
     <div class="contacto__card" data-reveal>
-      <div class="contacto__ring contacto__ring--a" aria-hidden="true"></div>
+      <div class="contacto__ring contacto__ring--a og-zona" aria-hidden="true"></div>
       <div class="contacto__ring contacto__ring--b" aria-hidden="true"></div>
-      <div class="contacto__core" aria-hidden="true"></div>
+      <div class="contacto__core og-zona-late" aria-hidden="true"></div>
       <div class="contacto__text">
         <p class="eyebrow contacto__eyebrow">Hablemos</p>
         <h2 id="contacto-title" class="contacto__title">¿Empezamos por tu caso?</h2>
@@ -33,8 +33,8 @@ import { perfil } from '@data/perfil';
     align-items: flex-end;
     justify-content: space-between;
     gap: 40px;
-    padding: clamp(40px, 6vw, 88px);
-    border-radius: var(--radius-hero);
+    padding: calc(var(--pad-panel) + 8px) var(--pad-panel);
+    border-radius: var(--radius-panel);
     background: var(--core);
     color: var(--on-core);
   }
@@ -49,7 +49,8 @@ import { perfil } from '@data/perfil';
     top: -140px;
     width: 460px;
     height: 460px;
-    border: 1.5px solid #0d163426;
+    border: 28px solid #0d163412;
+    box-shadow: inset 0 0 0 1px #0d163422;
   }
 
   .contacto__ring--b {
@@ -62,8 +63,8 @@ import { perfil } from '@data/perfil';
 
   .contacto__core {
     position: absolute;
-    right: 50px;
-    top: 50px;
+    right: 58px;
+    top: 58px;
     width: 64px;
     height: 64px;
     border-radius: 999px;
@@ -75,19 +76,21 @@ import { perfil } from '@data/perfil';
     flex: 2 1 520px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: var(--space-title);
   }
 
   .contacto__eyebrow {
+    margin-bottom: calc(var(--space-eyebrow) - var(--space-title));
     color: var(--on-core);
   }
 
   .contacto__title {
     font-family: var(--font-display);
-    font-size: clamp(42px, 5.6vw, 84px);
-    line-height: 0.94;
-    font-weight: 800;
-    letter-spacing: -0.05em;
+    font-size: clamp(38px, 3.6vw + 18px, 76px);
+    line-height: 1.02;
+    font-weight: 750;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
   }
 
   .contacto__lead {
@@ -112,14 +115,9 @@ import { perfil } from '@data/perfil';
   }
 
   @media (max-width: 719px) {
-    .contacto .container {
-      padding-inline: 16px;
-    }
-
     .contacto__card {
       gap: 22px;
-      padding: 36px 22px;
-      border-radius: var(--radius-panel);
+      padding: 32px var(--pad-panel);
     }
 
     .contacto__ring--a {

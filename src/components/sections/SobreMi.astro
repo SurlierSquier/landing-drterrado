@@ -4,12 +4,12 @@ import retrato from '@assets/retrato-dr-terrado.png';
 import { perfil } from '@data/perfil';
 ---
 
-<section id="sobre-mi" class="sobre" aria-labelledby="sobre-title">
+<section id="sobre-mi" class="sobre section" aria-labelledby="sobre-title">
   <div class="container">
     <div class="sobre__card" data-reveal>
       <div class="sobre__media">
-        <div class="sobre__ring sobre__ring--fill" aria-hidden="true"></div>
-        <div class="sobre__ring sobre__ring--dashed og-spin" aria-hidden="true"></div>
+        <div class="sobre__ring sobre__ring--zona og-zona" aria-hidden="true"></div>
+        <div class="sobre__ring sobre__ring--fill og-zona-late" aria-hidden="true"></div>
         <Picture
           src={retrato}
           alt=""
@@ -54,7 +54,7 @@ import { perfil } from '@data/perfil';
     overflow: hidden;
     background: var(--night);
     color: var(--night-text);
-    border-radius: var(--radius-hero);
+    border-radius: var(--radius-panel);
   }
 
   .sobre__media {
@@ -79,10 +79,11 @@ import { perfil } from '@data/perfil';
     border: 1px solid var(--night-line);
   }
 
-  .sobre__ring--dashed {
+  .sobre__ring--zona {
     width: 500px;
     height: 500px;
-    border: 1px dashed #5ce1e655;
+    border: 24px solid #5ce1e61a;
+    box-shadow: inset 0 0 0 1px #5ce1e633;
   }
 
   .sobre__portrait {
@@ -98,16 +99,17 @@ import { perfil } from '@data/perfil';
     flex: 1 1 520px;
     display: flex;
     flex-direction: column;
-    gap: 22px;
-    padding: clamp(40px, 5vw, 72px);
+    gap: var(--space-title);
+    padding: var(--pad-panel);
   }
 
   .sobre__eyebrow {
+    margin-bottom: calc(var(--space-eyebrow) - var(--space-title));
     color: var(--night-label);
   }
 
   .sobre .h2 {
-    font-size: clamp(32px, 3.8vw, 54px);
+    font-size: clamp(30px, 2.2vw + 18px, 50px);
     color: #fff;
   }
 
@@ -119,10 +121,10 @@ import { perfil } from '@data/perfil';
 
   .sobre__quote {
     font-family: var(--font-display);
-    font-size: 26px;
-    line-height: 1.22;
+    font-size: clamp(21px, 0.6vw + 17px, 26px);
+    line-height: 1.3;
     font-weight: 500;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     color: #fff;
   }
 
@@ -152,7 +154,7 @@ import { perfil } from '@data/perfil';
     gap: 12px;
     min-height: 56px;
     padding: 12px 18px;
-    border-radius: 16px;
+    border-radius: var(--radius-button);
     border: 1px solid var(--night-line);
     background: var(--night-surface);
     text-decoration: none;
@@ -181,14 +183,6 @@ import { perfil } from '@data/perfil';
   }
 
   @media (max-width: 719px) {
-    .sobre .container {
-      padding-inline: 16px;
-    }
-
-    .sobre__card {
-      border-radius: var(--radius-panel);
-    }
-
     .sobre__media {
       flex-basis: 100%;
       min-height: 320px;
@@ -203,9 +197,10 @@ import { perfil } from '@data/perfil';
       height: 280px;
     }
 
-    .sobre__ring--dashed {
+    .sobre__ring--zona {
       width: 340px;
       height: 340px;
+      border-width: 16px;
     }
 
     .sobre__portrait {
@@ -213,8 +208,7 @@ import { perfil } from '@data/perfil';
     }
 
     .sobre__content {
-      gap: 16px;
-      padding: 28px 22px 30px;
+      padding: 26px var(--pad-panel) 28px;
     }
 
     .sobre .h2 {

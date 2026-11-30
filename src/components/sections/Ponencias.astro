@@ -63,7 +63,7 @@ import { ponencias } from '@data/contenido';
   .ponencia__img {
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: var(--radius-panel);
+    border-radius: var(--radius-card);
     background: var(--halo);
   }
 
@@ -98,13 +98,17 @@ import { ponencias } from '@data/contenido';
 
   .ponencia__title {
     font-family: var(--font-display);
-    font-size: 22px;
+    font-size: clamp(19px, 0.4vw + 16px, 22px);
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     line-height: 1.2;
   }
 
-  @media (max-width: 719px) {
+  .ponencias__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (max-width: 959px) {
     .ponencias {
       padding-inline: 0;
     }
@@ -113,25 +117,23 @@ import { ponencias } from '@data/contenido';
       display: flex;
       gap: 12px;
       overflow-x: auto;
-      padding: 0 20px 6px;
+      padding: 0 var(--gutter) 6px;
       scroll-snap-type: x mandatory;
-      scroll-padding-inline: 20px;
+      scroll-padding-inline: var(--gutter);
       scrollbar-width: none;
     }
 
-    .ponencias__track::-webkit-scrollbar {
-      display: none;
-    }
-
     .ponencias__track li {
-      flex: 0 0 290px;
+      flex: 0 0 min(340px, 78vw);
       scroll-snap-align: start;
     }
+  }
+
+  @media (max-width: 719px) {
 
     .ponencia__img {
       aspect-ratio: auto;
       height: 210px;
-      border-radius: var(--radius-card);
     }
 
     .ponencia__title {

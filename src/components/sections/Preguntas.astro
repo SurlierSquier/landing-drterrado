@@ -4,7 +4,7 @@ import { preguntas } from '@data/contenido';
 import { perfil } from '@data/perfil';
 ---
 
-<section id="preguntas" class="faq section" aria-labelledby="faq-title">
+<section id="preguntas" class="faq section section--band" aria-labelledby="faq-title">
   <div class="container faq__inner">
     <div class="faq__head" data-reveal>
       <p class="eyebrow">Preguntas frecuentes</p>
@@ -46,11 +46,15 @@ import { perfil } from '@data/perfil';
     flex: 1 1 340px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: var(--space-eyebrow);
+  }
+
+  .faq__head .muted {
+    margin-top: calc(var(--space-title) - var(--space-eyebrow));
   }
 
   .faq .h2 {
-    font-size: clamp(34px, 3.8vw, 54px);
+    font-size: clamp(32px, 2.2vw + 18px, 50px);
   }
 
   .faq__head a {
@@ -76,9 +80,9 @@ import { perfil } from '@data/perfil';
     cursor: pointer;
     list-style: none;
     font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: clamp(19px, 0.5vw + 16px, 23px);
+    font-weight: 650;
+    letter-spacing: -0.01em;
     line-height: 1.25;
   }
 

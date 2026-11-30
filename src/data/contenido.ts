@@ -43,20 +43,20 @@ export const areas = [
 
 export const ponencias: { etiqueta: string; titulo: string; imagen: ImageMetadata; alt: string; posicion?: string }[] = [
   {
-    etiqueta: 'Igenomix · Ponencia',
+    etiqueta: 'Ponencia en Igenomix',
     titulo: 'Consejo genético en Medicina Reproductiva',
     imagen: igenomix,
     alt: 'El Dr. Terrado en el escenario durante una mesa sobre consejo genético en medicina reproductiva',
   },
   {
-    etiqueta: 'ESHRE',
+    etiqueta: 'Congreso anual de ESHRE',
     titulo: '40th Annual Meeting',
     imagen: eshre,
     alt: 'Acreditación del Dr. Terrado en el 40.º congreso anual de ESHRE',
   },
   {
-    etiqueta: 'Congreso',
-    titulo: 'Presentación de póster',
+    etiqueta: 'Póster en congreso',
+    titulo: 'Presentación de un trabajo científico',
     imagen: poster,
     alt: 'El Dr. Terrado junto a su póster científico en un congreso',
     posicion: '30% 40%',

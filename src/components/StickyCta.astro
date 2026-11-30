@@ -3,7 +3,7 @@
 import { perfil } from '@data/perfil';
 ---
 
-<div class="sticky-cta" data-sticky-cta>
+<div class="sticky-cta is-hidden" data-sticky-cta>
   <a href="#contacto" class="sticky-cta__main">Solicitar consulta →</a>
   <a
     href={perfil.redes.instagram.url}
@@ -21,6 +21,8 @@ import { perfil } from '@data/perfil';
   const hide = ['#inicio', '#contacto']
     .map((s) => document.querySelector(s))
     .filter((el): el is Element => el !== null);
+
+  if (bar && !('IntersectionObserver' in window)) bar.classList.remove('is-hidden');
 
   if (bar && 'IntersectionObserver' in window) {
     const visible = new Set<Element>();

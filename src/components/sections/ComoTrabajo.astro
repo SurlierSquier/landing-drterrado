@@ -2,7 +2,7 @@
 import { principios } from '@data/contenido';
 ---
 
-<section class="como section" aria-labelledby="como-title">
+<section class="como section section--band" aria-labelledby="como-title">
   <div class="container como__inner">
     <div class="como__head" data-reveal>
       <p class="eyebrow">Cómo trabajo</p>
@@ -13,7 +13,7 @@ import { principios } from '@data/contenido';
         principios.map((p) => (
           <li class="principio">
             <span class:list={['principio__icon', `principio__icon--${p.icono}`]} aria-hidden="true">
-              <span />
+              <span class="og-breathe" />
             </span>
             <span class="principio__text">
               <span class="h3 principio__title">{p.titulo}</span>
@@ -43,11 +43,11 @@ import { principios } from '@data/contenido';
     flex: 1 1 360px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: var(--space-eyebrow);
   }
 
   .como .h2 {
-    font-size: clamp(34px, 3.8vw, 54px);
+    font-size: clamp(32px, 2.2vw + 18px, 50px);
   }
 
   .como__list {
@@ -96,7 +96,7 @@ import { principios } from '@data/contenido';
     width: 24px;
     height: 24px;
     border-radius: 999px;
-    border: 1.5px solid var(--accent);
+    border: 4px solid #0a8f9740;
   }
 
   .principio__icon--noche {

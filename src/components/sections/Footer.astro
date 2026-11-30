@@ -13,9 +13,9 @@ const externos = [
   <div class="container footer__inner">
     <div class="footer__id">
       <span class="footer__name">{perfil.nombre}</span>
-      <span>Especialista en {perfil.especialidad} · Nº de colegiado {perfil.colegiado}</span>
+      <span>Especialista en {perfil.especialidad}. Nº de colegiado {perfil.colegiado}</span>
       <small>
-        © {anio} · reproducIA es un proyecto propio del Dr. Terrado. La información de esta web es divulgativa y no
+        © {anio}. reproducIA es un proyecto propio del Dr. Terrado. La información de esta web es divulgativa y no
         sustituye una consulta médica.
       </small>
     </div>
@@ -35,12 +35,16 @@ const externos = [
 </footer>
 
 <style>
+  .footer {
+    border-top: 1px solid var(--line);
+  }
+
   .footer__inner {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 20px;
-    padding-top: 8px;
+    padding-top: 32px;
     padding-bottom: 40px;
   }
 

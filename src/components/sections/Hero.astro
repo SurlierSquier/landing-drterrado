@@ -1,123 +1,112 @@
 ---
 import { Picture } from 'astro:assets';
 import Button from '@components/Button.astro';
+import OvocitoCumulo from '@components/OvocitoCumulo.astro';
 import retrato from '@assets/retrato-dr-terrado.png';
 import { perfil } from '@data/perfil';
 import { centro } from '@data/centro';
+
+const sociedades = perfil.sociedades.join(' y ');
 ---
 
-<section id="inicio" class="hero container" aria-labelledby="hero-title">
-  <div class="hero__card">
+<!--
+  Hero sin marco: ocupa el fondo de la página y sube por detrás de la cabecera.
+  El único marco es el propio óvulo alrededor del doctor.
+-->
+<section id="inicio" class="hero" aria-labelledby="hero-title">
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
     <div class="hero__content">
-      <p class="hero__tag">
-        <span class="dot" aria-hidden="true"></span>
-        <span class="tag-long">{centro.nombre} · {centro.ubicacion}{centro.consultaOnline && ' · Online'}</span>
-        <span class="tag-short" aria-hidden="true">{centro.nombre} · {centro.ubicacionCorta}{centro.consultaOnline && ' · Online'}</span>
-      </p>
       <h1 id="hero-title" class="h1">
-        Te acompaño a buscar un embarazo, con ciencia y <span class="accent-word">sin prisas.</span>
+        Te acompaño a buscar un embarazo, con ciencia y <span class="accent-word">sin&nbsp;prisas.</span>
       </h1>
       <p class="lead">
-        Soy el {perfil.nombreCompleto}, especialista en {perfil.especialidad}. Más de 30 años escuchando,
-        explicando y decidiendo junto a cada paciente.
+        Soy el {perfil.nombreCompleto}, especialista en {perfil.especialidad} con más de 30 años de experiencia.
+        Paso consulta en {centro.nombre} ({centro.ubicacion}){centro.consultaOnline && ' y también online'}.
       </p>
       <div class="hero__actions">
         <Button href="#contacto">Solicitar consulta <span aria-hidden="true">→</span></Button>
         <Button href="#momento" variant="secondary">¿Por dónde empiezo?</Button>
       </div>
-
     </div>
 
     <div class="hero__media">
-      <div class="ring ring--dashed og-spin" aria-hidden="true"></div>
-      <div class="ring ring--solid" aria-hidden="true"></div>
-      <div class="ring ring--fill" aria-hidden="true"></div>
-      <span class="orb orb--core og-float" aria-hidden="true"></span>
-      <span class="orb orb--polar" aria-hidden="true"></span>
+      <!-- Fondo: ovocito con su cúmulo, animado (propuesta F) -->
+      <div class="hero__ovocito" aria-hidden="true"><OvocitoCumulo /></div>
       <Picture
         src={retrato}
         alt={`Retrato del ${perfil.nombreCompleto} con bata blanca`}
-        widths={[360, 520, 720, 960]}
-        sizes="(max-width: 719px) 300px, 460px"
+        widths={[400, 560, 760, 1000]}
+        sizes="(max-width: 719px) 320px, (max-width: 959px) 420px, 500px"
         formats={['avif', 'webp']}
         loading="eager"
         fetchpriority="high"
         class="hero__portrait"
       />
-      {
-        centro.consultaOnline && (
-          <div class="hero__online og-float">
-            <span class="hero__online-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2" /><path d="m16 10 6-3v10l-6-3" /></svg>
-            </span>
-            <span><strong>Consulta online</strong><small>según tu país</small></span>
-          </div>
-        )
-      }
     </div>
 
     <dl class="hero__stats">
       <div><dt class="sr-only">Experiencia</dt><dd><strong>{perfil.anosExperiencia}</strong><span>años de práctica</span></dd></div>
       <div><dt class="sr-only">Publicaciones</dt><dd><strong>{perfil.publicaciones}</strong><span>trabajos científicos</span></dd></div>
-      <div><dt class="sr-only">Sociedades</dt><dd><strong>{perfil.sociedades.join(' · ')}</strong><span>sociedades científicas</span></dd></div>
-      </dl>
+      <div><dt class="sr-only">Sociedades</dt><dd><strong>{sociedades}</strong><span>sociedades científicas</span></dd></div>
+    </dl>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-top: clamp(16px, 3vw, 40px);
+    position: relative;
+    /* Sube por detrás de la cabecera, que es transparente mientras se ve el hero */
+    margin-top: calc(-1 * var(--header-h) - 1px);
+    padding-top: calc(var(--header-h) + 1px);
+    /* Solo se recorta por los lados: la luz se funde con la sección siguiente */
+    overflow-x: clip;
+    isolation: isolate;
+    /* En ordenador el hero (con la cabecera) ocupa justo una pantalla */
+    display: flex;
+    flex-direction: column;
+    min-height: clamp(620px, 100svh, 1100px);
   }
 
-  .hero__card {
+  /* Luz del halo que se funde con el fondo perla, sin bordes */
+  .hero__glow {
+    position: absolute;
+    z-index: -1;
+    right: -18vw;
+    top: -12vw;
+    width: min(92vw, 1250px);
+    aspect-ratio: 1;
+    border-radius: 999px;
+    background: radial-gradient(circle, #dff1f6 0%, #dff1f6 34%, #dff1f600 70%);
+    pointer-events: none;
+  }
+
+  .hero__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    /* Filas flexibles arriba y abajo: el bloque texto + cifras queda centrado con el óvulo */
     grid-template-areas:
+      '. media'
       'content media'
-      'stats media';
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-hero);
+      'stats media'
+      '. media';
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: clamp(24px, 3vw, 48px);
+    flex: 1 1 auto;
+    padding-top: clamp(24px, 2.5vw, 40px);
+    padding-bottom: clamp(24px, 3vw, 48px);
   }
 
   .hero__content {
     grid-area: content;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 26px;
-    padding: clamp(28px, 5vw, 72px) clamp(28px, 5vw, 72px) 26px;
-  }
-
-  .hero__tag {
-    display: inline-flex;
-    align-self: flex-start;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 14px;
-    border-radius: 999px;
-    background: var(--halo);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent-text);
-  }
-
-  .tag-short {
-    display: none;
-  }
-
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: var(--core-dot);
+    gap: clamp(20px, 2vw, 30px);
   }
 
   .hero .lead {
-    max-width: 540px;
+    max-width: 48ch;
   }
 
   .hero__actions {
@@ -128,13 +117,11 @@ import { centro } from '@data/centro';
 
   .hero__stats {
     grid-area: stats;
-    align-self: end;
     display: flex;
     flex-wrap: wrap;
-    gap: 28px;
-    margin: 0 clamp(28px, 5vw, 72px) clamp(28px, 5vw, 64px);
-    padding-top: 18px;
-    border-top: 1px solid var(--line-faint);
+    gap: 14px 40px;
+    margin: 0;
+    padding-top: clamp(28px, 3vw, 44px);
   }
 
   .hero__stats dd {
@@ -146,10 +133,10 @@ import { centro } from '@data/centro';
 
   .hero__stats strong {
     font-family: var(--font-display);
-    font-size: 32px;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1.1;
+    font-size: clamp(22px, 0.6vw + 17px, 27px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
   }
 
   .hero__stats span {
@@ -157,146 +144,123 @@ import { centro } from '@data/centro';
     color: var(--text-label);
   }
 
-  /* Retrato sobre el halo */
+  /* Retrato y óvulo: sin panel; el óvulo puede salirse del contenedor */
   .hero__media {
     grid-area: media;
     position: relative;
-    min-height: 560px;
-    overflow: hidden;
-    background: var(--halo);
+    min-height: 100%;
   }
 
-  .ring {
+  .hero__ovocito {
     position: absolute;
     left: 50%;
-    top: 46%;
-    border-radius: 999px;
+    top: 50%;
+    /* Cabe tanto a lo ancho como a lo alto de la pantalla */
+    width: clamp(560px, min(54vw, calc(100svh - 120px)), 860px);
+    aspect-ratio: 1;
     translate: -50% -50%;
+    pointer-events: none;
   }
 
-  .ring--dashed {
-    width: 640px;
-    height: 640px;
-    border: 1px dashed #0a8f9766;
-  }
-
-  .ring--solid {
-    width: 470px;
-    height: 470px;
-    border: 1px solid #0a8f9755;
-  }
-
-  .ring--fill {
-    width: 340px;
-    height: 340px;
-    background: var(--halo-strong);
-  }
-
-  .orb {
-    position: absolute;
-    border-radius: 999px;
-  }
-
-  .orb--core {
-    left: 14%;
-    top: 16%;
-    width: 46px;
-    height: 46px;
-    background: var(--core);
-  }
-
-  .orb--polar {
-    right: 16%;
-    top: 10%;
-    width: 14px;
-    height: 14px;
-    background: var(--accent);
+  .hero__ovocito :global(svg) {
+    width: 100%;
+    height: 100%;
   }
 
   .hero__portrait {
     position: absolute;
     left: 50%;
     bottom: 0;
-    width: min(92%, 460px);
-    height: auto;
+    width: auto;
+    height: 92%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom center;
     translate: -50% 0;
+    /* La bata se funde con el fondo en vez de cortarse en seco */
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, #0000 100%);
+    mask-image: linear-gradient(to bottom, #000 80%, #0000 100%);
   }
 
-  .hero__online {
-    position: absolute;
-    right: 20px;
-    bottom: 32px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 18px;
-    border-radius: 18px;
-    background: var(--surface);
-    box-shadow: 0 18px 40px -20px #0d163466;
-  }
-
-  .hero__online-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 999px;
-    background: var(--halo);
-    color: var(--accent-text);
-  }
-
-  .hero__online > span:last-child {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.25;
-    font-size: 14px;
-  }
-
-  .hero__online strong {
-    font-weight: 600;
-  }
-
-  .hero__online small {
-    font-size: 13px;
-    color: var(--text-label);
-  }
-
-  @media (max-width: 719px) {
+  /* Tablet: texto, retrato y cifras apilados */
+  @media (max-width: 959px) {
     .hero {
-      padding-inline: 16px;
+      min-height: 0;
     }
 
-    .hero__card {
+    .hero__glow {
+      right: -40vw;
+      top: 22%;
+      width: 150vw;
+    }
+
+    .hero__inner {
       grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
       grid-template-areas:
         'content'
         'media'
         'stats';
-      border-radius: var(--radius-panel);
+      min-height: 0;
+      flex: none;
+      padding-top: 0;
+      padding-bottom: 0;
     }
 
     .hero__content {
-      gap: 18px;
-      padding: 28px 22px 24px;
+      padding-top: 32px;
     }
 
-    .hero__tag {
-      font-size: 11px;
-      letter-spacing: 0.1em;
+    .hero__stats {
+      padding-top: 0;
     }
 
-    .tag-long {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
+    .hero .lead {
+      max-width: 60ch;
     }
 
-    .tag-short {
-      display: inline;
+    .hero__media {
+      height: 480px;
+      margin-inline: calc(-1 * var(--gutter));
+    }
+
+    .hero__ovocito {
+      top: 50%;
+      width: 580px;
+    }
+
+    .hero__stats {
+      flex-wrap: nowrap;
+      gap: 0;
+      position: relative;
+      z-index: 1;
+      padding: 0;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero__stats > div {
+      flex: 1 1 0;
+      padding: 18px 10px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+
+    .hero__stats > div:last-child {
+      border-right: 0;
+    }
+
+    .hero__stats dd {
+      align-items: center;
+    }
+  }
+
+  /* Móvil */
+  @media (max-width: 719px) {
+    .hero__content {
+      gap: 16px;
+      padding-top: 20px;
     }
 
     .hero__actions {
@@ -304,79 +268,30 @@ import { centro } from '@data/centro';
       gap: 10px;
     }
 
-    .hero__stats {
-      flex-wrap: nowrap;
-      gap: 0;
-      margin: 0;
-      padding: 0;
+    .hero__media {
+      height: 380px;
+    }
+
+    .hero__ovocito {
+      top: 50%;
+      width: 410px;
     }
 
     .hero__stats > div {
-      flex: 1 1 0;
-      padding: 16px 8px;
-      text-align: center;
-      border-right: 1px solid var(--line-faint);
-    }
-
-    .hero__stats > div:last-child {
-      border-right: 0;
+      padding: 16px 6px;
     }
 
     .hero__stats strong {
-      font-size: 24px;
+      font-size: 21px;
     }
 
     .hero__stats > div:last-child strong {
-      font-size: 18px;
-      padding-top: 4px;
+      font-size: 17px;
+      padding-top: 3px;
     }
 
     .hero__stats span {
       font-size: 12px;
-    }
-
-    .hero__media {
-      min-height: 340px;
-    }
-
-    .ring {
-      top: 52%;
-    }
-
-    .ring--dashed {
-      width: 420px;
-      height: 420px;
-    }
-
-    .ring--solid {
-      width: 300px;
-      height: 300px;
-    }
-
-    .ring--fill {
-      width: 220px;
-      height: 220px;
-    }
-
-    .orb--core {
-      left: 30px;
-      top: 30px;
-      width: 34px;
-      height: 34px;
-    }
-
-    .hero__portrait {
-      width: 290px;
-    }
-
-    .hero__online {
-      right: 12px;
-      bottom: 16px;
-      padding: 10px 14px;
-    }
-
-    .hero__online-icon {
-      display: none;
     }
   }
 </style>

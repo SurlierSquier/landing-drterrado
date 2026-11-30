@@ -1,5 +1,6 @@
 ---
-// Símbolo del halo (ovocito con zona pelúcida) + nombre. Compartido con reproducIA.
+// Símbolo «Origen»: un óvulo (zona pelúcida, citoplasma y núcleo) + nombre.
+// Sin puntos en órbita: debe leerse como célula, no como átomo.
 interface Props {
   size?: number;
   variant?: 'dia' | 'noche';
@@ -14,10 +15,10 @@ const stroke = variant === 'noche' ? 'var(--night-accent)' : 'var(--accent)';
 
 <span class:list={['logo', `logo--${variant}`, className]}>
   <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64" fill="none">
-    <circle cx="32" cy="32" r="28" stroke={stroke} stroke-width="2.5"></circle>
-    <circle cx="32" cy="32" r="19" stroke={stroke} stroke-opacity="0.45" stroke-width="2.5"></circle>
-    <circle cx="32" cy="32" r="8" fill="var(--core-dot)"></circle>
-    <circle cx="52" cy="14" r="4" fill={stroke}></circle>
+    <!-- Óvulo: zona pelúcida (anillo grueso translúcido), membrana, citoplasma y núcleo -->
+    <circle cx="32" cy="32" r="27" stroke={stroke} stroke-opacity="0.3" stroke-width="6"></circle>
+    <circle cx="32" cy="32" r="21" fill={stroke} fill-opacity="0.12" stroke={stroke} stroke-width="1.8"></circle>
+    <circle cx="35.5" cy="29" r="7.5" fill="var(--core-dot)"></circle>
   </svg>
   {
     showName && (
@@ -50,7 +51,7 @@ const stroke = variant === 'noche' ? 'var(--night-accent)' : 'var(--accent)';
     font-family: var(--font-display);
     font-size: 23px;
     font-weight: 700;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.02em;
     color: var(--ink);
   }
 

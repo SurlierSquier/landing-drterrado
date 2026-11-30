@@ -47,11 +47,19 @@
   /* Forma */
   --container: 1280px;
   --gutter: 32px;
-  --section-y: clamp(72px, 9vw, 128px);
+  --header-h: 88px;
+  /* Ritmo vertical: una sola separación entre bloques */
+  --section-y: clamp(72px, 7.5vw, 112px);
+  /* Relleno interior de los paneles grandes (hero, Sobre mí, contacto) */
+  --pad-panel: clamp(28px, 4.4vw, 64px);
+  /* Distancias de las cabeceras */
+  --space-eyebrow: 14px;
+  --space-title: 18px;
+  --space-head: clamp(32px, 3.2vw, 48px);
+  /* Radios: paneles, tarjetas y botones */
   --radius-button: 14px;
-  --radius-card: 22px;
-  --radius-panel: 28px;
-  --radius-hero: 36px;
+  --radius-card: 24px;
+  --radius-panel: 32px;
   --button-h: 58px;
 
   /* Movimiento */
@@ -61,7 +69,13 @@
 @media (max-width: 719px) {
   :root {
     --gutter: 20px;
-    --section-y: 52px;
+    --header-h: 72px;
+    --section-y: 56px;
+    --pad-panel: 22px;
+    --space-head: 28px;
+    --space-title: 14px;
+    --radius-card: 20px;
+    --radius-panel: 24px;
     --button-h: 56px;
   }
 }
@@ -76,11 +90,12 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 96px;
 }
 
 body {
   margin: 0;
+  font-optical-sizing: auto;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-text);
@@ -170,14 +185,25 @@ button {
   padding-inline: var(--gutter);
 }
 
+/* Cada bloque deja su separación arriba; así nunca se suman dos */
 .section {
-  padding-block: var(--section-y);
+  padding-top: var(--section-y);
+}
+
+/* Bandas de fondo blanco: separación fuera y dentro */
+.section--band {
+  margin-top: var(--section-y);
+  padding-bottom: var(--section-y);
+}
+
+.section--last {
+  padding-bottom: var(--section-y);
 }
 
 /* ---------- Tipografía ---------- */
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -186,31 +212,32 @@ button {
 
 .h1 {
   font-family: var(--font-display);
-  font-size: clamp(44px, 5.8vw, 88px);
-  line-height: 0.95;
-  font-weight: 800;
-  letter-spacing: -0.05em;
+  font-size: clamp(36px, 2.4vw + 20px, 62px);
+  line-height: 1.02;
+  font-weight: 750;
+  letter-spacing: -0.032em;
   text-wrap: balance;
 }
 
 .h2 {
   font-family: var(--font-display);
-  font-size: clamp(34px, 4.4vw, 64px);
-  line-height: 0.98;
-  font-weight: 800;
-  letter-spacing: -0.045em;
+  font-size: clamp(32px, 2.6vw + 18px, 56px);
+  line-height: 1.06;
+  font-weight: 750;
+  letter-spacing: -0.028em;
   text-wrap: balance;
 }
 
 .h3 {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   line-height: 1.1;
 }
 
 .lead {
-  font-size: clamp(17px, 1.5vw, 20px);
+  font-size: clamp(17px, 0.4vw + 15px, 20px);
+  max-width: 60ch;
   line-height: 1.6;
   color: var(--text-muted);
 }
@@ -230,19 +257,20 @@ button {
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
-  margin-bottom: clamp(28px, 3.5vw, 44px);
+  margin-bottom: var(--space-head);
 }
 
 .section-head__title {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-eyebrow);
   max-width: 760px;
 }
 
 .section-head__aside {
-  max-width: 400px;
+  max-width: 420px;
   font-size: 17px;
+  line-height: 1.6;
   color: var(--text-muted);
 }
 
@@ -263,12 +291,66 @@ button {
   }
 }
 
+@keyframes og-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes og-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+/* Zona pelúcida que «respira»: el óvulo se expande y recoge muy despacio */
+@keyframes og-zona {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+}
+
+.og-zona {
+  animation: og-zona 9s ease-in-out infinite;
+}
+
+.og-zona-late {
+  animation: og-zona 9s ease-in-out infinite;
+  animation-delay: -4.5s;
+}
+
+/* Anillo del halo que gira muy despacio */
 .og-spin {
   animation: og-spin 100s linear infinite;
 }
 
+.og-spin-rev {
+  animation: og-spin-rev 140s linear infinite;
+}
+
+/* Núcleo o tarjeta que flota arriba y abajo */
 .og-float {
   animation: og-float 7s ease-in-out infinite;
+}
+
+.og-float-slow {
+  animation: og-float 9s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+/* Núcleo que «respira» */
+.og-breathe {
+  animation: og-breathe 6s ease-in-out infinite;
 }
 
 /* Aparición al hacer scroll (la activa Layout.astro; sin JS se ve todo) */
