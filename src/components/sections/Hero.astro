@@ -117,6 +117,9 @@ const sociedades = perfil.sociedades.join(' y ');
 
   .hero__stats {
     grid-area: stats;
+    /* Por encima del fundido inferior del retrato */
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     gap: 14px 40px;
@@ -177,9 +180,22 @@ const sociedades = perfil.sociedades.join(' y ');
     object-fit: contain;
     object-position: bottom center;
     translate: -50% 0;
-    /* La bata se funde con el fondo en vez de cortarse en seco */
-    -webkit-mask-image: linear-gradient(to bottom, #000 80%, #0000 100%);
-    mask-image: linear-gradient(to bottom, #000 80%, #0000 100%);
+  }
+
+  /*
+    La bata se funde con el fondo en vez de cortarse en seco. Se hace con una capa
+    del color del fondo por encima (no con una máscara), para que el retrato siga
+    opaco y el cúmulo no se vea a través de la bata.
+  */
+  .hero__media::after {
+    content: '';
+    position: absolute;
+    left: -30%;
+    right: -30%;
+    bottom: 0;
+    height: 20%;
+    background: linear-gradient(to bottom, #f3f6fa00 0%, #f3f6fab3 45%, var(--bg) 100%);
+    pointer-events: none;
   }
 
   /* Tablet: texto, retrato y cifras apilados */
