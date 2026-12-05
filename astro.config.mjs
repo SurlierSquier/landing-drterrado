@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://www.drguillermoterrado.com',
+  // Dominio de la web: subdominio de reproducIA (drterrado.reproducia.es redirige aquí)
+  site: 'https://drterrado.reproducia.com',
   integrations: [sitemap()],
 });
