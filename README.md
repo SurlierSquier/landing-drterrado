@@ -4,7 +4,7 @@ Esta es la landing page oficial del Dr. Guillermo Terrado, un médico especialis
 
 ## 🌐 URL del Proyecto
 
-[https://drguillermoterrado.com](https://drguillermoterrado.com)
+[https://drterrado.reproducia.com](https://drterrado.reproducia.com)
 
 ## 🖼️ Vista Previa
 
@@ -54,4 +54,4 @@ La estructura principal del proyecto es la siguiente:
 
 ## 👀 Más Información
 
-Para más detalles sobre el Dr. Guillermo Terrado y sus servicios, visita la página oficial: https://drguillermoterrado.com.
+Para más detalles sobre el Dr. Guillermo Terrado y sus servicios, visita la página oficial: https://drterrado.reproducia.com.

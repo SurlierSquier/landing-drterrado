@@ -9,7 +9,8 @@ interface Props {
   noindex?: boolean;
 }
 
-const SITE = 'https://www.drguillermoterrado.com';
+// La URL base sale de `site` en astro.config.mjs
+const SITE = Astro.site!.href;
 const {
   title = `${perfil.nombreCompleto} · ${perfil.especialidad} · Consulta en ${centro.nombre} y online`,
   description = `${perfil.nombreCompleto}, especialista en ${perfil.especialidad} con más de 30 años de experiencia. Consulta en ${centro.nombre} (${centro.ubicacion}) y consulta online.`,
