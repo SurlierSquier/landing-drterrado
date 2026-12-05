@@ -6,17 +6,16 @@ import { perfil } from '@data/perfil';
 
 <section id="contacto" class="contacto section section--last" aria-labelledby="contacto-title">
   <div class="container">
-    <div class="contacto__card" data-reveal>
-      <div class="contacto__ring contacto__ring--a og-zona" aria-hidden="true"></div>
+    <div class="contacto__card">
+      <div class="contacto__ring contacto__ring--a" aria-hidden="true"></div>
       <div class="contacto__ring contacto__ring--b" aria-hidden="true"></div>
-      <div class="contacto__core og-zona-late" aria-hidden="true"></div>
+      <div class="contacto__core" aria-hidden="true"></div>
       <div class="contacto__text">
-        <p class="eyebrow contacto__eyebrow">Hablemos</p>
-        <h2 id="contacto-title" class="contacto__title">¿Empezamos por tu caso?</h2>
+        <h2 id="contacto-title" class="contacto__title">Cómo pedir consulta</h2>
         <p class="contacto__lead">{centro.cita.explicacion}</p>
       </div>
       <div class="contacto__actions">
-        <Button href={centro.cita.href} variant="ink" full>{centro.cita.texto} <span aria-hidden="true">→</span></Button>
+        <Button href={centro.cita.href} variant="ink" full>{centro.cita.texto}</Button>
         <Button href={perfil.redes.instagram.url} variant="outline-ink" external full>Instagram <span aria-hidden="true">↗</span></Button>
         <p class="contacto__mail">{perfil.email}</p>
       </div>
@@ -79,11 +78,6 @@ import { perfil } from '@data/perfil';
     gap: var(--space-title);
   }
 
-  .contacto__eyebrow {
-    margin-bottom: calc(var(--space-eyebrow) - var(--space-title));
-    color: var(--on-core);
-  }
-
   .contacto__title {
     font-family: var(--font-display);
     font-size: clamp(38px, 3.6vw + 18px, 76px);
@@ -105,7 +99,7 @@ import { perfil } from '@data/perfil';
     flex: 1 1 320px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
 
   .contacto__mail {
@@ -116,7 +110,7 @@ import { perfil } from '@data/perfil';
 
   @media (max-width: 719px) {
     .contacto__card {
-      gap: 22px;
+      gap: 24px;
       padding: 32px var(--pad-panel);
     }
 
@@ -132,8 +126,8 @@ import { perfil } from '@data/perfil';
     }
 
     .contacto__core {
-      right: 26px;
-      top: 26px;
+      right: 24px;
+      top: 24px;
       width: 40px;
       height: 40px;
     }

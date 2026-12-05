@@ -6,10 +6,10 @@ import { perfil } from '@data/perfil';
 
 <section id="sobre-mi" class="sobre section" aria-labelledby="sobre-title">
   <div class="container">
-    <div class="sobre__card" data-reveal>
+    <div class="sobre__card">
       <div class="sobre__media">
-        <div class="sobre__ring sobre__ring--zona og-zona" aria-hidden="true"></div>
-        <div class="sobre__ring sobre__ring--fill og-zona-late" aria-hidden="true"></div>
+        <div class="sobre__ring sobre__ring--zona" aria-hidden="true"></div>
+        <div class="sobre__ring sobre__ring--fill" aria-hidden="true"></div>
         <Picture
           src={retrato}
           alt=""
@@ -20,8 +20,7 @@ import { perfil } from '@data/perfil';
         />
       </div>
       <div class="sobre__content">
-        <p class="eyebrow sobre__eyebrow">Sobre mí</p>
-        <h2 id="sobre-title" class="h2">Tres décadas entre la consulta, la investigación y la docencia</h2>
+        <h2 id="sobre-title" class="h2">Sobre mí</h2>
         <p class="sobre__bio">
           Especialista en Obstetricia y Ginecología y en Medicina Reproductiva, con formación en cirugía laparoscópica,
           ecografía y Medical Science Liaison. He ejercido en {perfil.paises} y he publicado más de 300 trabajos
@@ -30,9 +29,6 @@ import { perfil } from '@data/perfil';
         <blockquote class="sobre__quote">
           <p>“Considero fundamental una atención <span>personalizada y empática</span> hacia cada paciente.”</p>
         </blockquote>
-        <ul class="sobre__chips" aria-label="Sociedades y formación">
-          {[...perfil.sociedades, ...perfil.formacion.slice(2)].map((c) => <li>{c}</li>)}
-        </ul>
         <a href={perfil.reproducia} class="sobre__link" target="_blank" rel="noopener noreferrer">
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" stroke="#5ce1e6" stroke-width="3"></circle><circle cx="32" cy="32" r="8" fill="#ff7a59"></circle></svg>
           <span>
@@ -103,11 +99,6 @@ import { perfil } from '@data/perfil';
     padding: var(--pad-panel);
   }
 
-  .sobre__eyebrow {
-    margin-bottom: calc(var(--space-eyebrow) - var(--space-title));
-    color: var(--night-label);
-  }
-
   .sobre .h2 {
     font-size: clamp(30px, 2.2vw + 18px, 50px);
     color: #fff;
@@ -132,33 +123,18 @@ import { perfil } from '@data/perfil';
     color: var(--night-core);
   }
 
-  .sobre__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .sobre__chips li {
-    padding: 8px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--night-line);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--night-chip);
-  }
-
   .sobre__link {
     align-self: flex-start;
     display: inline-flex;
     align-items: center;
     gap: 12px;
     min-height: 56px;
-    padding: 12px 18px;
+    padding: 12px 20px;
     border-radius: var(--radius-button);
     border: 1px solid var(--night-line);
     background: var(--night-surface);
     text-decoration: none;
-    transition: border-color 0.2s var(--ease);
+    transition: border-color 0.15s ease-out;
   }
 
   .sobre__link:hover {
@@ -208,7 +184,7 @@ import { perfil } from '@data/perfil';
     }
 
     .sobre__content {
-      padding: 26px var(--pad-panel) 28px;
+      padding: 24px var(--pad-panel) 32px;
     }
 
     .sobre .h2 {
@@ -221,11 +197,6 @@ import { perfil } from '@data/perfil';
 
     .sobre__quote {
       font-size: 21px;
-    }
-
-    .sobre__chips li {
-      font-size: 11px;
-      padding: 7px 11px;
     }
 
     .sobre__link {

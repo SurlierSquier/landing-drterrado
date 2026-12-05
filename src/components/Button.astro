@@ -28,21 +28,14 @@ const { href, variant = 'primary', external = false, full = false, class: classN
     justify-content: center;
     gap: 10px;
     min-height: var(--button-h);
-    padding: 0 26px;
+    padding: 0 24px;
     border-radius: var(--radius-button);
     font-size: 17px;
     font-weight: 600;
     line-height: 1.2;
     text-align: center;
     text-decoration: none;
-    transition:
-      transform 0.2s var(--ease),
-      background-color 0.2s var(--ease),
-      box-shadow 0.2s var(--ease);
-  }
-
-  .btn:hover {
-    transform: translateY(-1px);
+    transition: background-color 0.15s ease-out;
   }
 
   .btn--primary {
@@ -53,7 +46,6 @@ const { href, variant = 'primary', external = false, full = false, class: classN
   .btn--primary:hover {
     background: #ff9a7a;
     color: var(--on-core);
-    box-shadow: 0 10px 24px -14px #e2553a99;
   }
 
   .btn--secondary {
@@ -93,7 +85,7 @@ const { href, variant = 'primary', external = false, full = false, class: classN
   @media (max-width: 719px) {
     .btn {
       width: 100%;
-      padding: 0 18px;
+      padding: 0 20px;
       font-size: 16px;
     }
   }

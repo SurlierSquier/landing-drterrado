@@ -7,19 +7,16 @@ import { centro } from './centro';
 // «Tu momento»: tres puertas de entrada según la situación del paciente.
 export const momentos = [
   {
-    numero: '01',
     titulo: 'Busco un embarazo',
     texto: 'Si llevas tiempo intentándolo, empezamos por entender por qué, sin pruebas que no necesitas.',
     tono: 'tinta',
   },
   {
-    numero: '02',
     titulo: 'Quiero preservar mi fertilidad',
     texto: 'Vitrificar óvulos para ganar tiempo, con expectativas claras desde el primer día.',
     tono: 'blanco',
   },
   {
-    numero: '03',
     titulo: 'Necesito una segunda opinión',
     texto: 'Si un tratamiento no ha funcionado, revisamos juntos tu caso con otros ojos.',
     tono: 'melocoton',
@@ -28,17 +25,17 @@ export const momentos = [
 
 // PROPUESTA: principios pendientes de validar con el doctor.
 export const principios = [
-  { titulo: 'Escuchar primero', texto: 'Tu historia, tus dudas y lo que esperas, antes que cualquier prueba.', icono: 'nucleo' },
-  { titulo: 'Explicar con claridad', texto: 'Qué sabemos, qué no y qué opciones reales tienes.', icono: 'anillo' },
-  { titulo: 'Decidir juntos', texto: 'El plan es tuyo: lo construimos paso a paso.', icono: 'noche' },
+  { titulo: 'Escuchar primero', texto: 'Tu historia, tus dudas y lo que esperas, antes que cualquier prueba.' },
+  { titulo: 'Explicar con claridad', texto: 'Qué sabemos, qué no y qué opciones reales tienes.' },
+  { titulo: 'Decidir juntos', texto: 'El plan es tuyo y lo construimos paso a paso.' },
 ] as const;
 
 // PROPUESTA: áreas pendientes de confirmar con el doctor.
 export const areas = [
-  { numero: '01', titulo: 'Estudio de fertilidad', texto: 'Entender qué ocurre y por dónde empezar.' },
-  { numero: '02', titulo: 'Reproducción asistida', texto: 'Inseminación, FIV y donación de gametos, con un plan para cada caso.' },
-  { numero: '03', titulo: 'Preservación de la fertilidad', texto: 'Vitrificación de óvulos por motivos médicos o personales.' },
-  { numero: '04', titulo: 'Consejo genético', texto: 'Valoración del riesgo genético y de las pruebas disponibles.' },
+  { titulo: 'Estudio de fertilidad', texto: 'Entender qué ocurre y por dónde empezar.' },
+  { titulo: 'Reproducción asistida', texto: 'Inseminación, FIV y donación de gametos, con un plan para cada caso.' },
+  { titulo: 'Preservación de la fertilidad', texto: 'Vitrificación de óvulos por motivos médicos o personales.' },
+  { titulo: 'Consejo genético', texto: 'Valoración del riesgo genético y de las pruebas disponibles.' },
 ] as const;
 
 export const ponencias: { etiqueta: string; titulo: string; imagen: ImageMetadata; alt: string; posicion?: string }[] = [

@@ -14,7 +14,7 @@
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* Color · Día */
-  --bg: #f3f6fa;
+  --bg: #f8fafd;
   --surface: #ffffff;
   --halo: #dff1f6;
   --halo-strong: #c7e8f0;
@@ -53,8 +53,7 @@
   /* Relleno interior de los paneles grandes (hero, Sobre mí, contacto) */
   --pad-panel: clamp(28px, 4.4vw, 64px);
   /* Distancias de las cabeceras */
-  --space-eyebrow: 14px;
-  --space-title: 18px;
+  --space-title: 16px;
   --space-head: clamp(32px, 3.2vw, 48px);
   /* Radios: paneles, tarjetas y botones */
   --radius-button: 14px;
@@ -73,7 +72,7 @@
     --section-y: 56px;
     --pad-panel: 22px;
     --space-head: 28px;
-    --space-title: 14px;
+    --space-title: 12px;
     --radius-card: 20px;
     --radius-panel: 24px;
     --button-h: 56px;
@@ -164,7 +163,7 @@ button {
   left: 16px;
   top: -64px;
   z-index: 100;
-  padding: 12px 18px;
+  padding: 12px 20px;
   border-radius: var(--radius-button);
   background: var(--ink);
   color: #fff;
@@ -185,8 +184,10 @@ button {
   padding-inline: var(--gutter);
 }
 
-/* Cada bloque deja su separación arriba; así nunca se suman dos */
+/* Cada bloque deja su separación arriba; así nunca se suman dos.
+   position: relative hace que se pinte encima del halo del hero, que se desborda hacia abajo. */
 .section {
+  position: relative;
   padding-top: var(--section-y);
 }
 
@@ -201,15 +202,6 @@ button {
 }
 
 /* ---------- Tipografía ---------- */
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-}
-
 .h1 {
   font-family: var(--font-display);
   font-size: clamp(36px, 2.4vw + 20px, 62px);
@@ -250,123 +242,14 @@ button {
   color: var(--core-text);
 }
 
-/* Cabecera de sección: antetítulo + título + texto opcional a la derecha */
+/* Título de sección con su separación hasta el contenido */
 .section-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
   margin-bottom: var(--space-head);
 }
 
-.section-head__title {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-eyebrow);
-  max-width: 760px;
-}
-
-.section-head__aside {
-  max-width: 420px;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-
-/* ---------- Movimiento ---------- */
-@keyframes og-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes og-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes og-spin-rev {
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
-@keyframes og-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.12);
-  }
-}
-
-/* Zona pelúcida que «respira»: el óvulo se expande y recoge muy despacio */
-@keyframes og-zona {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  50% {
-    transform: scale(1.035);
-    opacity: 1;
-  }
-}
-
-.og-zona {
-  animation: og-zona 9s ease-in-out infinite;
-}
-
-.og-zona-late {
-  animation: og-zona 9s ease-in-out infinite;
-  animation-delay: -4.5s;
-}
-
-/* Anillo del halo que gira muy despacio */
-.og-spin {
-  animation: og-spin 100s linear infinite;
-}
-
-.og-spin-rev {
-  animation: og-spin-rev 140s linear infinite;
-}
-
-/* Núcleo o tarjeta que flota arriba y abajo */
-.og-float {
-  animation: og-float 7s ease-in-out infinite;
-}
-
-.og-float-slow {
-  animation: og-float 9s ease-in-out infinite;
-  animation-delay: -3s;
-}
-
-/* Núcleo que «respira» */
-.og-breathe {
-  animation: og-breathe 6s ease-in-out infinite;
-}
-
-/* Aparición al hacer scroll (la activa Layout.astro; sin JS se ve todo) */
-html.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.7s var(--ease),
-    transform 0.7s var(--ease);
-}
-
-html.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-
+/* ---------- Movimiento ----------
+ * Solo se anima el ovocito del hero (OvocitoCumulo.astro). El resto de formas Origen son estáticas.
+ */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -377,10 +260,5 @@ html.js [data-reveal].is-visible {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-
-  html.js [data-reveal] {
-    opacity: 1;
-    transform: none;
   }
 }

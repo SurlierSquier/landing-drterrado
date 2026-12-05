@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 
 const enlaces = [
-  { href: '/#momento', texto: 'Tu momento' },
+  { href: '/#momento', texto: 'Cómo empezar' },
   { href: '/#areas', texto: 'Áreas' },
   { href: '/#sobre-mi', texto: 'Sobre mí' },
   { href: '/#preguntas', texto: 'Preguntas' },
@@ -39,11 +39,10 @@ const enlaces = [
         enlaces.map((e) => (
           <a href={e.href} class="mobile-menu__link">
             {e.texto}
-            <span aria-hidden="true">→</span>
           </a>
         ))
       }
-      <a href="/#contacto" class="mobile-menu__cta">Solicitar consulta →</a>
+      <a href="/#contacto" class="mobile-menu__cta">Solicitar consulta</a>
     </div>
   </nav>
 </header>
@@ -92,14 +91,14 @@ const enlaces = [
     background: transparent;
     border-bottom: 1px solid transparent;
     transition:
-      background-color 0.25s var(--ease),
-      border-color 0.25s var(--ease);
+      background-color 0.15s ease-out,
+      border-color 0.15s ease-out;
   }
 
   /* Transparente sobre el hero; con fondo al bajar o con el menú abierto */
   .header.is-scrolled,
   .header.is-open {
-    background: #f3f6faeb;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
     backdrop-filter: saturate(1.2) blur(10px);
     -webkit-backdrop-filter: saturate(1.2) blur(10px);
     border-bottom-color: var(--line);
@@ -111,10 +110,10 @@ const enlaces = [
     justify-content: space-between;
     gap: 16px;
     min-height: var(--header-h);
-    padding-top: 6px;
+    padding-top: 8px;
     transition:
-      min-height 0.25s var(--ease),
-      padding 0.25s var(--ease);
+      min-height 0.15s ease-out,
+      padding 0.15s ease-out;
   }
 
   /* Al bajar por la página, la cabecera se compacta */
@@ -131,7 +130,7 @@ const enlaces = [
   .header__nav {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 32px;
     font-size: 15px;
     font-weight: 500;
   }
@@ -204,10 +203,6 @@ const enlaces = [
     letter-spacing: -0.015em;
     color: var(--ink);
     text-decoration: none;
-  }
-
-  .mobile-menu__link span {
-    color: var(--accent-text);
   }
 
   .mobile-menu__cta {

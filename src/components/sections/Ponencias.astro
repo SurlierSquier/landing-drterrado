@@ -5,14 +5,9 @@ import { ponencias } from '@data/contenido';
 
 <section id="ponencias" class="section" aria-labelledby="ponencias-title">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <div class="section-head__title">
-        <p class="eyebrow">Ponencias y congresos</p>
-        <h2 id="ponencias-title" class="h2">La ciencia que llevo a la consulta</h2>
-      </div>
-    </div>
+    <h2 id="ponencias-title" class="h2 section-head">Ponencias y congresos</h2>
   </div>
-  <div class="ponencias" data-reveal>
+  <div class="ponencias">
     <ul class="ponencias__track">
       {
         ponencias.map((p) => (
@@ -57,7 +52,7 @@ import { ponencias } from '@data/contenido';
   .ponencia {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
   }
 
   .ponencia__img {
@@ -77,11 +72,6 @@ import { ponencias } from '@data/contenido';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s var(--ease);
-  }
-
-  .ponencia:hover .ponencia__img :global(img) {
-    transform: scale(1.03);
   }
 
   figcaption {
@@ -117,7 +107,7 @@ import { ponencias } from '@data/contenido';
       display: flex;
       gap: 12px;
       overflow-x: auto;
-      padding: 0 var(--gutter) 6px;
+      padding: 0 var(--gutter) 8px;
       scroll-snap-type: x mandatory;
       scroll-padding-inline: var(--gutter);
       scrollbar-width: none;

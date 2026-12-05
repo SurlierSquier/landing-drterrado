@@ -26,7 +26,7 @@ const sociedades = perfil.sociedades.join(' y ');
         Paso consulta en {centro.nombre} ({centro.ubicacion}){centro.consultaOnline && ' y también online'}.
       </p>
       <div class="hero__actions">
-        <Button href="#contacto">Solicitar consulta <span aria-hidden="true">→</span></Button>
+        <Button href="#contacto">Solicitar consulta</Button>
         <Button href="#momento" variant="secondary">¿Por dónde empiezo?</Button>
       </div>
     </div>
@@ -102,7 +102,7 @@ const sociedades = perfil.sociedades.join(' y ');
     grid-area: content;
     display: flex;
     flex-direction: column;
-    gap: clamp(20px, 2vw, 30px);
+    gap: clamp(20px, 2vw, 32px);
   }
 
   .hero .lead {
@@ -122,9 +122,9 @@ const sociedades = perfil.sociedades.join(' y ');
     z-index: 1;
     display: flex;
     flex-wrap: wrap;
-    gap: 14px 40px;
+    gap: 16px 40px;
     margin: 0;
-    padding-top: clamp(28px, 3vw, 44px);
+    padding-top: clamp(32px, 3vw, 48px);
   }
 
   .hero__stats dd {
@@ -194,7 +194,7 @@ const sociedades = perfil.sociedades.join(' y ');
     right: -30%;
     bottom: 0;
     height: 20%;
-    background: linear-gradient(to bottom, #f3f6fa00 0%, #f3f6fab3 45%, var(--bg) 100%);
+    background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg) 70%, transparent) 45%, var(--bg) 100%);
     pointer-events: none;
   }
 
@@ -258,7 +258,7 @@ const sociedades = perfil.sociedades.join(' y ');
 
     .hero__stats > div {
       flex: 1 1 0;
-      padding: 18px 10px;
+      padding: 20px 12px;
       text-align: center;
       border-right: 1px solid var(--line);
     }
@@ -281,7 +281,7 @@ const sociedades = perfil.sociedades.join(' y ');
 
     .hero__actions {
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .hero__media {
@@ -294,7 +294,7 @@ const sociedades = perfil.sociedades.join(' y ');
     }
 
     .hero__stats > div {
-      padding: 16px 6px;
+      padding: 16px 8px;
     }
 
     .hero__stats strong {
