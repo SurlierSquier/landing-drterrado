@@ -1,10 +1,9 @@
 ---
-// BORRADOR: los datos marcados como pendientes deben completarse y revisarse antes de publicar.
 import LegalPage from '@components/LegalPage.astro';
 import { perfil } from '@data/perfil';
 ---
 
-<LegalPage title="Aviso legal" updated="[PENDIENTE]">
+<LegalPage title="Aviso legal" updated="diciembre de 2026">
   <p>
     En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI),
     se informa de los datos del titular de este sitio web.
@@ -12,13 +11,8 @@ import { perfil } from '@data/perfil';
   <h2>Titular</h2>
   <ul>
     <li>Nombre: {perfil.nombreCompleto}</li>
-    <li>NIF: <span class="pendiente">[PENDIENTE]</span></li>
-    <li>Domicilio: <span class="pendiente">[PENDIENTE]</span></li>
     <li>Correo electrónico: <a href={`mailto:${perfil.email}`}>{perfil.email}</a></li>
     <li>Profesión: médico especialista en {perfil.especialidad}</li>
-    <li>Colegio profesional: <span class="pendiente">[PENDIENTE]</span></li>
-    <li>Número de colegiado: <span class="pendiente">{perfil.colegiado}</span></li>
-    <li>Título y Estado que lo expide: <span class="pendiente">[PENDIENTE]</span></li>
   </ul>
   <h2>Finalidad del sitio</h2>
   <p>
