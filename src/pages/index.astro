@@ -1,27 +1,30 @@
 ---
-import Centros from "@components/Centros.astro";
-import ContactForm from "@components/ContactForm.astro";
-import Footer from "@components/Footer.astro";
-import Header from "@components/Header.astro";
-import Hero from "@components/Hero.astro";
-import Services from "@components/Services.astro";
-import SobreMi from "@components/SobreMi.astro";
-import Testimonials from "@components/Testimonials.astro";
-import Layout from "@layouts/Layout.astro";
+import Layout from '@layouts/Layout.astro';
+import Header from '@components/Header.astro';
+import StickyCta from '@components/StickyCta.astro';
+import Hero from '@components/sections/Hero.astro';
+import TuMomento from '@components/sections/TuMomento.astro';
+import ComoTrabajo from '@components/sections/ComoTrabajo.astro';
+import Areas from '@components/sections/Areas.astro';
+import SobreMi from '@components/sections/SobreMi.astro';
+import Ponencias from '@components/sections/Ponencias.astro';
+import Preguntas from '@components/sections/Preguntas.astro';
+import Contacto from '@components/sections/Contacto.astro';
+import Footer from '@components/sections/Footer.astro';
 ---
 
-<Layout title="Dr. Guillermo Terrado">
-  <div class="bg-gradient-to-r from-custom-start to-custom-end">
-    <Header />
+<Layout>
+  <Header />
+  <main id="contenido">
     <Hero />
-  </div>
-  <!-- <Trusted />-->
-  <SobreMi />
-  <Services />
-  <Testimonials />
-  <Centros />
-  <div class="bg-gradient-to-b from-custom-top to-custom-top">
-    <ContactForm />
-  </div>
+    <TuMomento />
+    <ComoTrabajo />
+    <Areas />
+    <SobreMi />
+    <Ponencias />
+    <Preguntas />
+    <Contacto />
+  </main>
   <Footer />
+  <StickyCta />
 </Layout>

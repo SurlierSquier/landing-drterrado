@@ -1,0 +1,137 @@
+---
+import { Picture } from 'astro:assets';
+import { ponencias } from '@data/contenido';
+---
+
+<section id="ponencias" class="section" aria-labelledby="ponencias-title">
+  <div class="container">
+    <h2 id="ponencias-title" class="h2 section-head">Ponencias y congresos</h2>
+  </div>
+  <div class="ponencias">
+    <ul class="ponencias__track">
+      {
+        ponencias.map((p) => (
+          <li>
+            <figure class="ponencia">
+              <div class="ponencia__img">
+                <Picture
+                  src={p.imagen}
+                  alt={p.alt}
+                  widths={[320, 480, 720]}
+                  sizes="(max-width: 719px) 290px, 400px"
+                  formats={['avif', 'webp']}
+                  style={p.posicion ? `object-position: ${p.posicion}` : undefined}
+                />
+              </div>
+              <figcaption>
+                <span class="ponencia__tag">{p.etiqueta}</span>
+                <span class="ponencia__title">{p.titulo}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ponencias {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .ponencias__track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .ponencia {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ponencia__img {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--halo);
+  }
+
+  .ponencia__img :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ponencia__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ponencia__tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-text);
+  }
+
+  .ponencia__title {
+    font-family: var(--font-display);
+    font-size: clamp(19px, 0.4vw + 16px, 22px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .ponencias__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (max-width: 959px) {
+    .ponencias {
+      padding-inline: 0;
+    }
+
+    .ponencias__track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 0 var(--gutter) 8px;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+
+    .ponencias__track li {
+      flex: 0 0 min(340px, 78vw);
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (max-width: 719px) {
+
+    .ponencia__img {
+      aspect-ratio: auto;
+      height: 210px;
+    }
+
+    .ponencia__title {
+      font-size: 19px;
+    }
+
+    .ponencia__tag {
+      font-size: 11px;
+    }
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+// Botón-enlace de Origen. «primary» = melocotón (la acción principal), «secondary» = contorno,
+// «ink» = tinta (sobre fondos melocotón), «outline-ink» = contorno tinta.
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'ink' | 'outline-ink';
+  external?: boolean;
+  full?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'primary', external = false, full = false, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['btn', `btn--${variant}`, { 'btn--full': full }, className]}
+  {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+>
+  <slot />
+  {external && <span class="sr-only"> (abre en otra pestaña)</span>}
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: var(--button-h);
+    padding: 0 24px;
+    border-radius: var(--radius-button);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease-out;
+  }
+
+  .btn--primary {
+    background: var(--core);
+    color: var(--on-core);
+  }
+
+  .btn--primary:hover {
+    background: #ff9a7a;
+    color: var(--on-core);
+  }
+
+  .btn--secondary {
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+
+  .btn--secondary:hover {
+    background: #0d16340a;
+    color: var(--ink);
+  }
+
+  .btn--ink {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .btn--ink:hover {
+    background: #1b2650;
+    color: #fff;
+  }
+
+  .btn--outline-ink {
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+  }
+
+  .btn--outline-ink:hover {
+    background: #0d163412;
+    color: var(--ink);
+  }
+
+  .btn--full {
+    width: 100%;
+  }
+
+  @media (max-width: 719px) {
+    .btn {
+      width: 100%;
+      padding: 0 20px;
+      font-size: 16px;
+    }
+  }
+</style>

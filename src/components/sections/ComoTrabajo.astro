@@ -1,0 +1,79 @@
+---
+import { principios } from '@data/contenido';
+---
+
+<section class="como section section--band" aria-labelledby="como-title">
+  <div class="container como__inner">
+    <h2 id="como-title" class="h2 como__title">Cómo trabajo</h2>
+    <ul class="como__list">
+      {
+        principios.map((p) => (
+          <li class="principio">
+            <span class="h3 principio__title">{p.titulo}</span>
+            <span class="muted">{p.texto}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .como {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+  }
+
+  .como__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 64px;
+    align-items: flex-start;
+  }
+
+  .como__title {
+    flex: 1 1 360px;
+  }
+
+  .como .h2 {
+    font-size: clamp(32px, 2.2vw + 18px, 50px);
+  }
+
+  .como__list {
+    flex: 2 1 560px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 32px;
+  }
+
+  .principio {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .principio__title {
+    font-size: 24px;
+  }
+
+  @media (max-width: 719px) {
+    .como__inner {
+      gap: 24px;
+    }
+
+    .como__list {
+      gap: 24px;
+    }
+
+    .principio {
+      gap: 4px;
+      font-size: 14px;
+    }
+
+    .principio__title {
+      font-size: 21px;
+    }
+  }
+</style>

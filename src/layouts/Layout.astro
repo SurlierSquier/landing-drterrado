@@ -1,139 +1,82 @@
 ---
+import '@styles/origen.css';
+import { perfil } from '@data/perfil';
+import { centro } from '@data/centro';
+
 interface Props {
-  title: "Dr. Guillermo Terrado";
+  title?: string;
+  description?: string;
+  noindex?: boolean;
 }
 
-const { title } = Astro.props;
-import "../styles/global.css";
-import "aos/dist/aos.css";
+const SITE = 'https://www.drguillermoterrado.com';
+const {
+  title = `${perfil.nombreCompleto} · ${perfil.especialidad} · Consulta en ${centro.nombre} y online`,
+  description = `${perfil.nombreCompleto}, especialista en ${perfil.especialidad} con más de 30 años de experiencia. Consulta en ${centro.nombre} (${centro.ubicacion}) y consulta online.`,
+  noindex = false,
+} = Astro.props;
 
-// Mejores constantes para SEO
-const siteName = "Dr. Guillermo Terrado";
-const description =
-  "Dr. Guillermo Terrado - Médico especialista en Medicina Reproductiva con más de 30 años de experiencia ayudando a parejas a cumplir su sueño de ser padres. Consulta en Alicante, España.";
-const canonicalURL = new URL(
-  Astro.url.pathname,
-  "https://www.drguillermoterrado.com"
-).toString();
-const socialImageURL = new URL(
-  "/img/portraitDr.png",
-  "https://www.drguillermoterrado.com"
-).toString();
+const canonicalURL = new URL(Astro.url.pathname, SITE).toString();
+const socialImageURL = new URL('/img/portraitDr.png', SITE).toString();
+
+// Datos estructurados. worksFor sale de centro.ts: cambia solo al cambiar de centro.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Physician',
+  name: perfil.nombreCompleto,
+  description,
+  url: SITE,
+  image: socialImageURL,
+  email: `mailto:${perfil.email}`,
+  knowsAbout: ['Medicina reproductiva', 'Reproducción asistida', 'Preservación de la fertilidad', 'Consejo genético'],
+  memberOf: perfil.sociedades.map((s) => ({ '@type': 'Organization', name: s })),
+  worksFor: { '@type': 'MedicalOrganization', name: centro.nombre, url: centro.web },
+  address: { '@type': 'PostalAddress', addressLocality: centro.ubicacionCorta, addressCountry: 'ES' },
+  sameAs: [perfil.redes.linkedin.url, perfil.redes.instagram.url, perfil.reproducia],
+};
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
   <head>
-    <!-- Metadatos básicos -->
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
-
-    <!-- SEO tags -->
-
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="author" content="Dr. Guillermo Terrado" />
-    <meta
-      name="keywords"
-      content="medicina reproductiva, fertilidad, reproducción asistida, ginecología, médico fertilidad, doctor fertilidad, preservación de fertilidad, tratamientos de fertilidad, inseminación artificial, fecundación in vitro, FIV, donación de óvulos, clínica de fertilidad, Alicante, España, Dr. Guillermo Terrado, embarazo, Denia, Beniarbeig, Benidorm, problemas de fertilidad, salud reproductiva, especialista en fertilidad, Irema, Fertility Benidorm"
-    />
-    <meta name="publisher" content="Joaquin Terrado Mora" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="author" content={perfil.nombreCompleto} />
+    <meta name="theme-color" content="#f8fafd" />
     <link rel="canonical" href={canonicalURL} />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph y Twitter -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={siteName} />
+    <meta property="og:site_name" content={perfil.nombreCompleto} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={`${title}`} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImageURL} />
-    <meta
-      property="og:image:alt"
-      content="Dr. Guillermo Terrado - Especialista en Medicina Reproductiva"
-    />
+    <meta property="og:image:alt" content={`${perfil.nombreCompleto}, especialista en ${perfil.especialidad}`} />
     <meta property="og:locale" content="es_ES" />
-
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@drterrado" />
-    <meta name="twitter:creator" content="@drterrado" />
-    <meta name="twitter:url" content={canonicalURL} />
-    <meta name="twitter:title" content={`${title}`} />
+    <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageURL} />
-    <meta
-      name="twitter:image:alt"
-      content="Dr. Guillermo Terrado - Especialista en Medicina Reproductiva"
-    />
 
-    <!-- Open Graph / LinkedIn -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={siteName} />
-    <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={`${title}`} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={socialImageURL} />
-    <meta
-      property="og:image:alt"
-      content="Dr. Guillermo Terrado - Especialista en Medicina Reproductiva"
-    />
-    <meta property="og:locale" content="es_ES" />
-
-    <!-- Favicon y Apple Touch Icons -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/png" href="/Favicon-96x96.png" sizes="96x96" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    <link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" />
+    <!-- Iconos -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/Favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="apple-mobile-web-app-title" content="DrTerrado" />
 
-    <!-- Título -->
-    <title>{`${title}`}</title>
-
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
-  <body class="bg-transparent w-full">
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <slot />
-    <script is:inline src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script is:inline>
-      AOS.init({
-        duration: 1000,
-        once: true,
-      });
 
-      if (history.scrollRestoration) {
-        history.scrollRestoration = "manual";
-      }
-
-      window.onload = function () {
-        this.document.documentElement.style.scrollBehavior = "auto";
-        window.scrollTo(0, 0);
-        this.document.documentElement.style.scrollBehavior = "smooth";
-      };
-    </script>
   </body>
 </html>
-
-<style is:global>
-  html {
-    scroll-behavior: smooth;
-  }
-
-  .scroll-smooth {
-    scroll-behavior: smooth;
-  }
-
-  /* Depuración de CSS
-  /* * {
-    box-sizing: border-box;
-    outline: 1px solid red;
-  } */
-</style>

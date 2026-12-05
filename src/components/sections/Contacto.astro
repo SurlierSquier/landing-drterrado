@@ -1,0 +1,139 @@
+---
+import Button from '@components/Button.astro';
+import { centro } from '@data/centro';
+import { perfil } from '@data/perfil';
+---
+
+<section id="contacto" class="contacto section section--last" aria-labelledby="contacto-title">
+  <div class="container">
+    <div class="contacto__card">
+      <div class="contacto__ring contacto__ring--a" aria-hidden="true"></div>
+      <div class="contacto__ring contacto__ring--b" aria-hidden="true"></div>
+      <div class="contacto__core" aria-hidden="true"></div>
+      <div class="contacto__text">
+        <h2 id="contacto-title" class="contacto__title">Cómo pedir consulta</h2>
+        <p class="contacto__lead">{centro.cita.explicacion}</p>
+      </div>
+      <div class="contacto__actions">
+        <Button href={centro.cita.href} variant="ink" full>{centro.cita.texto}</Button>
+        <Button href={perfil.redes.instagram.url} variant="outline-ink" external full>Instagram <span aria-hidden="true">↗</span></Button>
+        <p class="contacto__mail">{perfil.email}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto__card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    padding: calc(var(--pad-panel) + 8px) var(--pad-panel);
+    border-radius: var(--radius-panel);
+    background: var(--core);
+    color: var(--on-core);
+  }
+
+  .contacto__ring {
+    position: absolute;
+    border-radius: 999px;
+  }
+
+  .contacto__ring--a {
+    right: -140px;
+    top: -140px;
+    width: 460px;
+    height: 460px;
+    border: 28px solid #0d163412;
+    box-shadow: inset 0 0 0 1px #0d163422;
+  }
+
+  .contacto__ring--b {
+    right: -60px;
+    top: -60px;
+    width: 300px;
+    height: 300px;
+    border: 1.5px solid #0d163440;
+  }
+
+  .contacto__core {
+    position: absolute;
+    right: 58px;
+    top: 58px;
+    width: 64px;
+    height: 64px;
+    border-radius: 999px;
+    background: var(--ink);
+  }
+
+  .contacto__text {
+    position: relative;
+    flex: 2 1 520px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-title);
+  }
+
+  .contacto__title {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 3.6vw + 18px, 76px);
+    line-height: 1.02;
+    font-weight: 750;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+
+  .contacto__lead {
+    max-width: 520px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--on-core-muted);
+  }
+
+  .contacto__actions {
+    position: relative;
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contacto__mail {
+    font-size: 14px;
+    text-align: center;
+    color: var(--on-core-muted);
+  }
+
+  @media (max-width: 719px) {
+    .contacto__card {
+      gap: 24px;
+      padding: 32px var(--pad-panel);
+    }
+
+    .contacto__ring--a {
+      right: -80px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+    }
+
+    .contacto__ring--b {
+      display: none;
+    }
+
+    .contacto__core {
+      right: 24px;
+      top: 24px;
+      width: 40px;
+      height: 40px;
+    }
+
+    .contacto__lead {
+      font-size: 15px;
+    }
+  }
+</style>

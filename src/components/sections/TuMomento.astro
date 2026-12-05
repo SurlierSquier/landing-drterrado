@@ -1,0 +1,213 @@
+---
+import { momentos } from '@data/contenido';
+---
+
+<section id="momento" class="section" aria-labelledby="momento-title">
+  <div class="container">
+    <h2 id="momento-title" class="h2 section-head">Cómo empezar según tu situación</h2>
+  </div>
+
+  <div class="momentos">
+    <ul class="momentos__track" aria-label="Situaciones">
+      {
+        momentos.map((m) => (
+          <li>
+            <a href="#contacto" class:list={['momento', `momento--${m.tono}`]}>
+              <span class="momento__ring" aria-hidden="true" />
+              {m.tono === 'tinta' && <span class="momento__core" aria-hidden="true" />}
+              <span class="momento__body">
+                <span class="momento__title">{m.titulo}</span>
+                <span class="momento__text">{m.texto}</span>
+                <span class="momento__link">Solicitar consulta</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .momentos {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .momentos__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .momentos__track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .momento {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 24px;
+    height: 100%;
+    min-height: 340px;
+    padding: clamp(24px, 2.6vw, 40px);
+    border-radius: var(--radius-card);
+    text-decoration: none;
+  }
+
+  .momento:hover .momento__link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .momento--tinta {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .momento--blanco {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .momento--melocoton {
+    background: var(--core);
+    color: var(--on-core);
+  }
+
+  .momento__ring {
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 999px;
+  }
+
+  .momento--tinta .momento__ring {
+    border: 16px solid #5ce1e61c;
+    box-shadow: inset 0 0 0 1px #5ce1e640;
+  }
+
+  .momento--blanco .momento__ring {
+    background: var(--halo);
+  }
+
+  .momento--melocoton .momento__ring {
+    border: 16px solid #0d163414;
+    box-shadow: inset 0 0 0 1px #0d163426;
+  }
+
+  .momento__core {
+    position: absolute;
+    right: 28px;
+    top: 28px;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--core-dot);
+  }
+
+  .momento--tinta .momento__link {
+    color: var(--night-accent);
+  }
+
+  .momento--blanco .momento__link {
+    color: var(--accent-text);
+  }
+
+  .momento__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .momento__title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 1.2vw + 18px, 32px);
+    line-height: 1.08;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+
+  .momento__text {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .momento--tinta .momento__text {
+    color: var(--night-chip);
+  }
+
+  .momento--blanco .momento__text {
+    color: var(--text-muted);
+  }
+
+  .momento--melocoton .momento__text {
+    color: var(--on-core-muted);
+  }
+
+  .momento__link {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  /* Tablet y móvil: carrusel deslizable */
+  @media (max-width: 959px) {
+    .momentos {
+      padding-inline: 0;
+    }
+
+    .momentos__track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 0 var(--gutter) 8px;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+
+    .momentos__track li {
+      flex: 0 0 min(320px, 78vw);
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (max-width: 719px) {
+
+    .momento {
+      min-height: 280px;
+    }
+
+    .momento__ring {
+      width: 170px;
+      height: 170px;
+      right: -50px;
+      top: -50px;
+    }
+
+    .momento__core {
+      width: 32px;
+      height: 32px;
+      right: 24px;
+      top: 24px;
+    }
+
+    .momento__title {
+      font-size: 28px;
+    }
+
+    .momento__text,
+    .momento__link {
+      font-size: 14px;
+    }
+  }
+</style>

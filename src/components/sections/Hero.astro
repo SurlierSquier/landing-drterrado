@@ -1,0 +1,313 @@
+---
+import { Picture } from 'astro:assets';
+import Button from '@components/Button.astro';
+import OvocitoCumulo from '@components/OvocitoCumulo.astro';
+import retrato from '@assets/retrato-dr-terrado.png';
+import { perfil } from '@data/perfil';
+import { centro } from '@data/centro';
+
+const sociedades = perfil.sociedades.join(' y ');
+---
+
+<!--
+  Hero sin marco: ocupa el fondo de la página y sube por detrás de la cabecera.
+  El único marco es el propio óvulo alrededor del doctor.
+-->
+<section id="inicio" class="hero" aria-labelledby="hero-title">
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <h1 id="hero-title" class="h1">
+        Te acompaño a buscar un embarazo, con ciencia y <span class="accent-word">sin&nbsp;prisas.</span>
+      </h1>
+      <p class="lead">
+        Soy el {perfil.nombreCompleto}, especialista en {perfil.especialidad} con más de 30 años de experiencia.
+        Paso consulta en {centro.nombre} ({centro.ubicacion}){centro.consultaOnline && ' y también online'}.
+      </p>
+      <div class="hero__actions">
+        <Button href="#contacto">Solicitar consulta</Button>
+        <Button href="#momento" variant="secondary">¿Por dónde empiezo?</Button>
+      </div>
+    </div>
+
+    <div class="hero__media">
+      <!-- Fondo: ovocito con su cúmulo, animado (propuesta F) -->
+      <div class="hero__ovocito" aria-hidden="true"><OvocitoCumulo /></div>
+      <Picture
+        src={retrato}
+        alt={`Retrato del ${perfil.nombreCompleto} con bata blanca`}
+        widths={[400, 560, 760, 1000]}
+        sizes="(max-width: 719px) 320px, (max-width: 959px) 420px, 500px"
+        formats={['avif', 'webp']}
+        loading="eager"
+        fetchpriority="high"
+        class="hero__portrait"
+      />
+    </div>
+
+    <dl class="hero__stats">
+      <div><dt class="sr-only">Experiencia</dt><dd><strong>{perfil.anosExperiencia}</strong><span>años de práctica</span></dd></div>
+      <div><dt class="sr-only">Publicaciones</dt><dd><strong>{perfil.publicaciones}</strong><span>trabajos científicos</span></dd></div>
+      <div><dt class="sr-only">Sociedades</dt><dd><strong>{sociedades}</strong><span>sociedades científicas</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    /* Sube por detrás de la cabecera, que es transparente mientras se ve el hero */
+    margin-top: calc(-1 * var(--header-h) - 1px);
+    padding-top: calc(var(--header-h) + 1px);
+    /* Solo se recorta por los lados: la luz se funde con la sección siguiente */
+    overflow-x: clip;
+    isolation: isolate;
+    /* En ordenador el hero (con la cabecera) ocupa justo una pantalla */
+    display: flex;
+    flex-direction: column;
+    min-height: clamp(620px, 100svh, 1100px);
+  }
+
+  /* Luz del halo que se funde con el fondo perla, sin bordes */
+  .hero__glow {
+    position: absolute;
+    z-index: -1;
+    right: -18vw;
+    top: -12vw;
+    width: min(92vw, 1250px);
+    aspect-ratio: 1;
+    border-radius: 999px;
+    background: radial-gradient(circle, #dff1f6 0%, #dff1f6 34%, #dff1f600 70%);
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    /* Filas flexibles arriba y abajo: el bloque texto + cifras queda centrado con el óvulo */
+    grid-template-areas:
+      '. media'
+      'content media'
+      'stats media'
+      '. media';
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: clamp(24px, 3vw, 48px);
+    flex: 1 1 auto;
+    padding-top: clamp(24px, 2.5vw, 40px);
+    padding-bottom: clamp(24px, 3vw, 48px);
+  }
+
+  .hero__content {
+    grid-area: content;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(20px, 2vw, 32px);
+  }
+
+  .hero .lead {
+    max-width: 48ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero__stats {
+    grid-area: stats;
+    /* Por encima del fundido inferior del retrato */
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    margin: 0;
+    padding-top: clamp(32px, 3vw, 48px);
+  }
+
+  .hero__stats dd {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+  }
+
+  .hero__stats strong {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 0.6vw + 17px, 27px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  .hero__stats span {
+    font-size: 13px;
+    color: var(--text-label);
+  }
+
+  /* Retrato y óvulo: sin panel; el óvulo puede salirse del contenedor */
+  .hero__media {
+    grid-area: media;
+    position: relative;
+    min-height: 100%;
+  }
+
+  .hero__ovocito {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    /* Cabe tanto a lo ancho como a lo alto de la pantalla */
+    width: clamp(560px, min(54vw, calc(100svh - 120px)), 860px);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+
+  .hero__ovocito :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero__portrait {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: auto;
+    height: 92%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    translate: -50% 0;
+  }
+
+  /*
+    La bata se funde con el fondo en vez de cortarse en seco. Se hace con una capa
+    del color del fondo por encima (no con una máscara), para que el retrato siga
+    opaco y el cúmulo no se vea a través de la bata.
+  */
+  .hero__media::after {
+    content: '';
+    position: absolute;
+    left: -30%;
+    right: -30%;
+    bottom: 0;
+    height: 20%;
+    background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg) 70%, transparent) 45%, var(--bg) 100%);
+    pointer-events: none;
+  }
+
+  /* Tablet: texto, retrato y cifras apilados */
+  @media (max-width: 959px) {
+    .hero {
+      min-height: 0;
+    }
+
+    .hero__glow {
+      right: -40vw;
+      top: 22%;
+      width: 150vw;
+    }
+
+    .hero__inner {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      grid-template-areas:
+        'content'
+        'media'
+        'stats';
+      min-height: 0;
+      flex: none;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .hero__content {
+      padding-top: 32px;
+    }
+
+    .hero__stats {
+      padding-top: 0;
+    }
+
+    .hero .lead {
+      max-width: 60ch;
+    }
+
+    .hero__media {
+      height: 480px;
+      margin-inline: calc(-1 * var(--gutter));
+    }
+
+    .hero__ovocito {
+      top: 50%;
+      width: 580px;
+    }
+
+    .hero__stats {
+      flex-wrap: nowrap;
+      gap: 0;
+      position: relative;
+      z-index: 1;
+      padding: 0;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero__stats > div {
+      flex: 1 1 0;
+      padding: 20px 12px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+
+    .hero__stats > div:last-child {
+      border-right: 0;
+    }
+
+    .hero__stats dd {
+      align-items: center;
+    }
+  }
+
+  /* Móvil */
+  @media (max-width: 719px) {
+    .hero__content {
+      gap: 16px;
+      padding-top: 20px;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero__media {
+      height: 380px;
+    }
+
+    .hero__ovocito {
+      top: 50%;
+      width: 410px;
+    }
+
+    .hero__stats > div {
+      padding: 16px 8px;
+    }
+
+    .hero__stats strong {
+      font-size: 21px;
+    }
+
+    .hero__stats > div:last-child strong {
+      font-size: 17px;
+      padding-top: 3px;
+    }
+
+    .hero__stats span {
+      font-size: 12px;
+    }
+  }
+</style>

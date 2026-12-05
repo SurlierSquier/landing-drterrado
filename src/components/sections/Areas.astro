@@ -1,0 +1,63 @@
+---
+import { areas } from '@data/contenido';
+---
+
+<section id="areas" class="section" aria-labelledby="areas-title">
+  <div class="container">
+    <h2 id="areas-title" class="h2 section-head">Áreas de atención</h2>
+    <ul class="areas">
+      {
+        areas.map((a) => (
+          <li class="area">
+            <h3 class="area__title">{a.titulo}</h3>
+            <p class="area__text">{a.texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .areas {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .area {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 12px 40px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .area__title {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 1.4vw + 14px, 34px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+
+  .area__text {
+    font-size: 16px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 719px) {
+    .area {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      padding: 20px 0;
+    }
+
+    .area__title {
+      font-size: 23px;
+    }
+
+    .area__text {
+      font-size: 14px;
+    }
+  }
+</style>
