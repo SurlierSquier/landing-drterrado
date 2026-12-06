@@ -1,0 +1,37 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Header from '@components/Header.astro';
+import Button from '@components/Button.astro';
+import Footer from '@components/sections/Footer.astro';
+---
+
+<Layout title="Página no encontrada · Dr. Guillermo Terrado" noindex>
+  <Header />
+  <main id="contenido" class="container no-encontrada">
+    <h1 class="h2">No encuentro esta página</h1>
+    <p class="lead">Puede que la dirección haya cambiado. Desde el inicio llegas a todo lo de la web.</p>
+    <div class="no-encontrada__actions">
+      <Button href="/">Ir al inicio</Button>
+      <Button href="/#contacto" variant="secondary">Solicitar consulta</Button>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .no-encontrada {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 820px;
+    padding-top: clamp(56px, 10vw, 140px);
+    padding-bottom: clamp(56px, 10vw, 140px);
+  }
+
+  .no-encontrada__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+</style>

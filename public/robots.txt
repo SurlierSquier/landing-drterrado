@@ -1,4 +1,24 @@
+# Se permite a todos los rastreadores, también a los de buscadores con IA
+# y a los de entrenamiento de modelos: el objetivo es que se conozca al doctor.
+# Se nombran por separado solo para dejar la decisión por escrito.
+
 User-agent: *
-Disallow:
+Allow: /
+
+# Respuestas de ChatGPT, Claude y Perplexity
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Entrenamiento de modelos
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
 
 Sitemap: https://drterrado.reproducia.com/sitemap-index.xml
