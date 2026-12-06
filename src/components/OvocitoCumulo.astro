@@ -9,7 +9,8 @@
  *
  * Movimiento (solo CSS, se detiene con prefers-reduced-motion):
  * el óvulo respira, el citoplasma gira despacio, un brillo recorre la zona pelúcida,
- * el corpúsculo polar se mece y las células del cúmulo laten mientras la nube gira.
+ * el corpúsculo polar se mece y los grupos de células del cúmulo laten mientras la nube gira.
+ * Fuera de pantalla se pausa.
  */
 interface Props {
   class?: string;
@@ -89,20 +90,29 @@ const polar = { x: +(CX + (R_CELL + 11) * Math.cos(ang)).toFixed(1), y: +(CY + (
   </defs>
 
   <!-- Cúmulo: células que rodean al óvulo -->
+  <!--
+    Cúmulo: las 72 células van en 4 grupos y lo que late es cada grupo, no cada célula.
+    Así el navegador anima 4 elementos en vez de 72.
+  -->
   <g class="oc-cumulo">
     {
-      celulas.map((c) => (
-        <circle
-          class={`oc-cel oc-c${c.grupo}`}
-          cx={c.x}
-          cy={c.y}
-          r={c.r}
-          fill="url(#oc-cel)"
-          fill-opacity={c.o}
-          stroke="#8fb9c0"
-          stroke-opacity="0.35"
-          stroke-width="1"
-        />
+      [0, 1, 2, 3].map((g) => (
+        <g class={`oc-grupo oc-c${g}`}>
+          {celulas
+            .filter((c) => c.grupo === g)
+            .map((c) => (
+              <circle
+                cx={c.x}
+                cy={c.y}
+                r={c.r}
+                fill="url(#oc-cel)"
+                fill-opacity={c.o}
+                stroke="#8fb9c0"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+            ))}
+        </g>
       ))
     }
   </g>
@@ -143,6 +153,13 @@ const polar = { x: +(CX + (R_CELL + 11) * Math.cos(ang)).toFixed(1), y: +(CY + (
     </g>
   </g>
 </svg>
+
+<script>
+  // Pausa la animación cuando el ovocito no se ve, para no gastar batería ni CPU.
+  document.querySelectorAll<SVGSVGElement>('svg.ovocito').forEach((svg) => {
+    new IntersectionObserver(([e]) => svg.classList.toggle('is-paused', !e.isIntersecting)).observe(svg);
+  });
+</script>
 
 <style>
   .ovocito {
@@ -187,10 +204,16 @@ const polar = { x: +(CX + (R_CELL + 11) * Math.cos(ang)).toFixed(1), y: +(CY + (
     animation: oc-polar 5s ease-in-out infinite;
   }
 
-  .oc-cel {
-    transform-box: fill-box;
-    transform-origin: center;
+  .oc-grupo {
+    transform-box: view-box;
+    transform-origin: 300px 300px;
     animation: oc-cel 6s ease-in-out infinite;
+  }
+
+  /* Fuera de pantalla, la animación se pausa (lo controla el script de abajo) */
+  .ovocito.is-paused,
+  .ovocito.is-paused * {
+    animation-play-state: paused;
   }
 
   .oc-c1 {
@@ -247,7 +270,7 @@ const polar = { x: +(CX + (R_CELL + 11) * Math.cos(ang)).toFixed(1), y: +(CY + (
       transform: translate(0, 0) scale(1);
     }
     50% {
-      transform: translate(3px, -4px) scale(1.12);
+      transform: rotate(1.5deg) scale(1.025);
     }
   }
 </style>

@@ -7,6 +7,13 @@ export const perfil = {
   anosExperiencia: '30+',
   publicaciones: '300+',
   sociedades: ['SEF', 'ESHRE'],
+  // Para los datos estructurados
+  sociedadesCompletas: [
+    { sigla: 'SEF', nombre: 'Sociedad Española de Fertilidad', web: 'https://www.sefertilidad.net/' },
+    { sigla: 'ESHRE', nombre: 'European Society of Human Reproduction and Embryology', web: 'https://www.eshre.eu/' },
+  ],
+  // Las que se citan en «Sobre mí»
+  especialidades: ['Obstetricia y Ginecología', 'Medicina Reproductiva'],
   formacion: ['Obstetricia y Ginecología', 'Medicina Reproductiva', 'Laparoscopia', 'Ecografía', 'MSL'],
   paises: 'Argentina y España',
   cita: 'Considero fundamental una atención personalizada y empática hacia cada paciente.',

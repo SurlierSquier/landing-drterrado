@@ -2,38 +2,106 @@
 import '@styles/origen.css';
 import { perfil } from '@data/perfil';
 import { centro } from '@data/centro';
+import { areas } from '@data/contenido';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** Datos estructurados del doctor: solo en la página principal. */
+  schema?: boolean;
 }
 
 // La URL base sale de `site` en astro.config.mjs
 const SITE = Astro.site!.href;
 const {
-  title = `${perfil.nombreCompleto} · ${perfil.especialidad} · Consulta en ${centro.nombre} y online`,
+  // Unos 60 caracteres: Google corta los títulos más largos. La ciudad sale de centro.ts.
+  title = `${perfil.nombreCompleto} · Medicina reproductiva en ${centro.ubicacionCorta} y online`,
   description = `${perfil.nombreCompleto}, especialista en ${perfil.especialidad} con más de 30 años de experiencia. Consulta en ${centro.nombre} (${centro.ubicacion}) y consulta online.`,
   noindex = false,
+  schema = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, SITE).toString();
-const socialImageURL = new URL('/img/portraitDr.png', SITE).toString();
+// Imagen para compartir: 1200×630, retrato y nombre (no cambia con el centro)
+const socialImageURL = new URL('/og.jpg', SITE).toString();
+const portraitURL = new URL('/img/portrait.jpeg', SITE).toString();
 
-// Datos estructurados. worksFor sale de centro.ts: cambia solo al cambiar de centro.
+/*
+  Datos estructurados en un solo @graph:
+  - Person (#person): el doctor. Su @id es fijo para que reproducIA lo cite como autor.
+  - IndividualPhysician (#consulta): su consulta, que en schema.org es una organización.
+  - WebSite y ProfilePage: esta web y esta página, que trata sobre él.
+  Todo lo que depende del centro sale de centro.ts y cambia solo con ese archivo.
+  Solo se marcan datos que también se ven en la página.
+*/
+const ID_PERSONA = `${SITE}#person`;
+const ID_CONSULTA = `${SITE}#consulta`;
+const ID_WEB = `${SITE}#web`;
+const centroLD = {
+  '@type': 'MedicalOrganization',
+  name: centro.nombre,
+  url: centro.web,
+  address: { '@type': 'PostalAddress', addressLocality: centro.ubicacionCorta, addressCountry: 'ES' },
+};
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Physician',
-  name: perfil.nombreCompleto,
-  description,
-  url: SITE,
-  image: socialImageURL,
-  email: `mailto:${perfil.email}`,
-  knowsAbout: ['Medicina reproductiva', 'Reproducción asistida', 'Preservación de la fertilidad', 'Consejo genético'],
-  memberOf: perfil.sociedades.map((s) => ({ '@type': 'Organization', name: s })),
-  worksFor: { '@type': 'MedicalOrganization', name: centro.nombre, url: centro.web },
-  address: { '@type': 'PostalAddress', addressLocality: centro.ubicacionCorta, addressCountry: 'ES' },
-  sameAs: [perfil.redes.linkedin.url, perfil.redes.instagram.url, perfil.reproducia],
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': ID_PERSONA,
+      name: perfil.nombreCompleto,
+      givenName: 'Guillermo',
+      familyName: 'Terrado',
+      honorificPrefix: 'Dr.',
+      jobTitle: `Especialista en ${perfil.especialidad}`,
+      description,
+      url: SITE,
+      image: portraitURL,
+      email: `mailto:${perfil.email}`,
+      worksFor: centroLD,
+      memberOf: perfil.sociedadesCompletas.map((s) => ({ '@type': 'Organization', name: s.nombre, alternateName: s.sigla, url: s.web })),
+      hasCredential: perfil.especialidades.map((e) => ({
+        '@type': 'EducationalOccupationalCredential',
+        credentialCategory: 'Especialidad médica',
+        name: `Especialista en ${e}`,
+      })),
+      knowsAbout: [...areas.map((a) => a.titulo), 'Medicina reproductiva', 'Inteligencia artificial en medicina'],
+      sameAs: [perfil.redes.linkedin.url, perfil.redes.instagram.url, perfil.reproducia],
+    },
+    {
+      '@type': 'IndividualPhysician',
+      '@id': ID_CONSULTA,
+      name: `${perfil.nombreCompleto} · ${perfil.especialidad}`,
+      url: SITE,
+      image: portraitURL,
+      email: `mailto:${perfil.email}`,
+      founder: { '@id': ID_PERSONA },
+      medicalSpecialty: ['https://schema.org/Gynecologic', 'https://schema.org/Obstetric'],
+      practicesAt: centroLD,
+      address: centroLD.address,
+      areaServed: { '@type': 'Country', name: 'España' },
+      availableService: areas.map((a) => ({ '@type': 'MedicalProcedure', name: a.titulo, description: a.texto })),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': ID_WEB,
+      url: SITE,
+      name: perfil.nombreCompleto,
+      inLanguage: 'es',
+      publisher: { '@id': ID_PERSONA },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': canonicalURL,
+      url: canonicalURL,
+      name: title,
+      inLanguage: 'es',
+      isPartOf: { '@id': ID_WEB },
+      mainEntity: { '@id': ID_PERSONA },
+      dateModified: new Date().toISOString().slice(0, 10),
+    },
+  ],
 };
 ---
 
@@ -56,12 +124,16 @@ const jsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${perfil.nombreCompleto}, especialista en ${perfil.especialidad}`} />
     <meta property="og:locale" content="es_ES" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:image:alt" content={`${perfil.nombreCompleto}, especialista en ${perfil.especialidad}`} />
 
     <!-- Iconos -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -73,7 +145,7 @@ const jsonLd = {
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="apple-mobile-web-app-title" content="DrTerrado" />
 
-    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {schema && !noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>

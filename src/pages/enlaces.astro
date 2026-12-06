@@ -1,0 +1,172 @@
+---
+/**
+ * Enlaces para la bio de Instagram y otras redes (sustituye a rrss.drguillermoterrado.com).
+ * No se indexa ni va en el sitemap: es una página de paso, no de búsqueda.
+ * Solo enlaza a perfiles confirmados en perfil.ts; si el doctor confirma más redes, se añaden ahí.
+ */
+import { Image } from 'astro:assets';
+import Layout from '@layouts/Layout.astro';
+import Logo from '@components/Logo.astro';
+import retrato from '@assets/retrato-dr-terrado.png';
+import { perfil } from '@data/perfil';
+import { centro } from '@data/centro';
+
+const enlaces = [
+  { href: centro.cita.href, texto: centro.cita.texto, detalle: perfil.email, principal: true },
+  { href: '/', texto: 'Web del doctor', detalle: 'Consulta, áreas de atención y preguntas frecuentes' },
+  { href: perfil.reproducia, texto: 'reproducIA', detalle: 'Divulgación sobre IA en medicina reproductiva', externo: true },
+  { href: perfil.redes.instagram.url, texto: 'Instagram', detalle: `${perfil.redes.instagram.usuario} · directos los jueves`, externo: true },
+  { href: perfil.redes.linkedin.url, texto: 'LinkedIn', detalle: 'Trayectoria profesional', externo: true },
+];
+---
+
+<Layout title={`Enlaces · ${perfil.nombreCompleto}`} description={`Enlaces del ${perfil.nombreCompleto}: consulta, web, reproducIA y redes.`} noindex>
+  <main id="contenido" class="enlaces">
+    <a href="/" class="enlaces__logo" aria-label={`${perfil.nombreCompleto}, ir a la web`}><Logo showTagline={false} /></a>
+
+    <div class="enlaces__perfil">
+      <div class="enlaces__foto">
+        <Image src={retrato} alt="" widths={[160, 320]} sizes="160px" loading="eager" />
+      </div>
+      <h1 class="enlaces__nombre">{perfil.nombreCompleto}</h1>
+      <p class="enlaces__sub">Especialista en {perfil.especialidad} · {centro.nombre} y online</p>
+    </div>
+
+    <ul class="enlaces__lista">
+      {
+        enlaces.map((e) => (
+          <li>
+            <a
+              href={e.href}
+              class:list={['enlaces__item', { 'enlaces__item--principal': e.principal }]}
+              {...(e.externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              <strong>{e.texto}</strong>
+              <span>{e.detalle}</span>
+              {e.externo && <span class="sr-only"> (abre en otra pestaña)</span>}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="enlaces__nota">
+      La información de esta web es divulgativa y no sustituye una consulta médica. <a href="/aviso-legal">Aviso legal</a>
+    </p>
+  </main>
+</Layout>
+
+<style>
+  .enlaces {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    width: min(100% - 2 * var(--gutter), 520px);
+    margin-inline: auto;
+    padding-block: 32px 48px;
+  }
+
+  .enlaces__logo {
+    align-self: flex-start;
+    text-decoration: none;
+    border-radius: 12px;
+  }
+
+  .enlaces__perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .enlaces__foto {
+    width: 128px;
+    height: 128px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: radial-gradient(circle at 42% 38%, #fbf4ef, #efe1d8 60%, #ddc6b9);
+    box-shadow: 0 0 0 8px var(--halo);
+  }
+
+  .enlaces__foto img {
+    width: 100%;
+    height: 118%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .enlaces__nombre {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .enlaces__sub {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text-label);
+  }
+
+  .enlaces__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .enlaces__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-button);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.15s ease-out;
+  }
+
+  .enlaces__item:hover {
+    border-color: var(--ink);
+  }
+
+  .enlaces__item strong {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .enlaces__item span {
+    font-size: 14px;
+    color: var(--text-label);
+  }
+
+  .enlaces__item--principal {
+    border-color: var(--core);
+    background: var(--core);
+  }
+
+  .enlaces__item--principal:hover {
+    border-color: #ff9a7a;
+    background: #ff9a7a;
+  }
+
+  .enlaces__item--principal span {
+    color: var(--on-core-muted);
+  }
+
+  .enlaces__nota {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-label);
+    text-align: center;
+  }
+</style>
